@@ -1,0 +1,92 @@
+</script>
+<script>
+'use strict';
+document.title='Run history · RobotLens';
+const el=id=>document.getElementById(id);
+function make(tag,text,cls=''){
+  const n=document.createElement(tag);
+  if(text!==undefined)n.textContent=text;
+  n.className=cls;
+  return n;
+}
+const runs=[],tests=[];
+for(const line of el('records').textContent.split('\n')){
+  if(!line)continue;
+  const row=JSON.parse(line);
+  (row.type==='run'?runs:tests).push(row);
+}
+el('records').remove();
+el('sources').textContent=runs.length+' runs';
+const percent=r=>r===null?'—':Number((r*100).toFixed(1))+'%';
+const labels={all:'All tests',flaky:'Flaky candidates',regressed:'Regressed',recovered:'Recovered',passing:'Passing',failing:'Failing',no_outcome:'No outcome'};
+const select=el('category');
+for(const [key,label] of Object.entries(labels)){
+  select.add(new Option(label,key));
+  if(!['all','flaky','regressed','recovered'].includes(key))continue;
+  const b=make('button',label);
+  b.dataset.key=key;
+  b.append(make('strong',key==='all'?tests.length:tests.filter(t=>t.category===key).length));
+  b.onclick=()=>{select.value=key;filter()};
+  document.querySelector('nav').append(b);
+}
+function fraction(r){
+  const total=r.pass+r.fail;
+  return total ? r.pass+' of '+total : 'No passes or failures';
+}
+function pick(i){
+  const r=runs[i];
+  el('run').textContent='Run '+r.run+' · '+r.file+' · '+r.pass+' passed · '+r.fail+' failed · '+r.skip+' skipped';
+  for(const b of el('trend').children)b.setAttribute('aria-pressed',String(b===el('trend').children[i]));
+}
+runs.forEach((r,i)=>{
+  const b=make('button'),track=make('span'),fill=make('i');
+  b.title=r.file;
+  b.setAttribute('aria-label','Run '+r.run+', pass rate '+(r.pass_rate===null?'unavailable':percent(r.pass_rate)) + ', ' + fraction(r));
+  fill.style.width=percent(r.pass_rate??0);
+  track.append(fill);
+  b.append(make('small','Run '+r.run),make('b',percent(r.pass_rate)),make('small',fraction(r)),track);
+  b.onclick=()=>pick(i);
+  el('trend').append(b);
+});
+pick(runs.length-1);
+el('trend').scrollLeft=el('trend').scrollWidth;
+const state={P:'PASS',F:'FAIL',S:'SKIP','-':'MISSING'};
+let results=[],page=0;
+function render(){
+  const start=25*page,end=Math.min(start+25,results.length);
+  el('list').replaceChildren();
+  for(const t of results.slice(start,end)){
+    const a=make('article'),row=make('div',undefined,'row'),info=make('div');
+    info.append(make('b',t.name),make('small',t.suite.join(' / ')));
+    const avg=t.mean_seconds===null?'—':t.mean_seconds.toFixed(3)+' s';
+    const stats=make('small',t.changes+(t.changes===1?' change · ':' changes · ')+percent(t.pass_rate)+' passed ('+fraction(t)+') · '+avg+' avg');
+    const timeline=make('div',undefined,'timeline');
+    for(let i=0;i<t.timeline.length;i++){
+      const ch=t.timeline[i],cell=make('span',ch==='-'?'–':ch,state[ch]);
+      cell.title='Run '+(i+1)+' · '+runs[i].file+' · '+state[ch];
+      cell.setAttribute('aria-label',cell.title);
+      timeline.append(cell);
+    }
+    row.append(info,make('strong',labels[t.category],'category '+t.category));
+    a.append(row,timeline,stats);
+    el('list').append(a);
+  }
+  el('notice').hidden=results.length>0;
+  el('notice').textContent='No matching tests.';
+  el('range').textContent=(end?start+1:0)+'–'+end+' of '+results.length;
+  el('prev').disabled=!page;
+  el('next').disabled=end===results.length;
+}
+function filter(){
+  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',String(b.dataset.key===select.value));
+  const q=el('query').value.trim().toLowerCase(),key=el('order').value;
+  results=tests.filter(t=>(select.value==='all'||select.value===t.category)&&
+    (!q||[t.name,...t.suite].some(s=>s.toLowerCase().includes(q))));
+  if(key!=='suite')results.sort((a,b)=>(b[key]??-1)-(a[key]??-1));
+  page=0;render();
+}
+el('query').oninput=select.onchange=el('order').onchange=filter;
+el('prev').onclick=()=>{page--;render()};
+el('next').onclick=()=>{page++;render()};
+filter();
+</script></body></html>

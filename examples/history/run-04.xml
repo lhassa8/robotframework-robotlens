@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.12.14 on linux)" generated="2026-12-16T18:32:30.982611" rpa="false" schemaversion="5">
+<suite id="s1" name="Checkout" source="checkout.robot">
+<test id="s1-t1" name="Refresh access token" line="2">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-12-16T18:32:31.007442" elapsed="0.000245"/>
+</kw>
+<status status="PASS" start="2026-12-16T18:32:31.006929" elapsed="0.000842"/>
+</test>
+<test id="s1-t2" name="Apply discount" line="4">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-12-16T18:32:31.008023" elapsed="0.000145"/>
+</kw>
+<status status="PASS" start="2026-12-16T18:32:31.007871" elapsed="0.000354"/>
+</test>
+<test id="s1-t3" name="Payment confirmation" line="6">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-12-16T18:32:31.008468" elapsed="0.000204"/>
+</kw>
+<status status="PASS" start="2026-12-16T18:32:31.008297" elapsed="0.000427"/>
+</test>
+<test id="s1-t4" name="Shipping estimate" line="8">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-12-16T18:32:31.008932" elapsed="0.000093"/>
+</kw>
+<status status="PASS" start="2026-12-16T18:32:31.008792" elapsed="0.000274"/>
+</test>
+<test id="s1-t5" name="Card validation" line="10">
+<kw name="Skip" owner="BuiltIn">
+<msg time="2026-12-16T18:32:31.009411" level="SKIP">Offline</msg>
+<arg>Offline</arg>
+<doc>Stops the current test or task and sets its status to SKIP.</doc>
+<status status="SKIP" start="2026-12-16T18:32:31.009233" elapsed="0.000293">Offline</status>
+</kw>
+<status status="SKIP" start="2026-12-16T18:32:31.009127" elapsed="0.000501">Offline</status>
+</test>
+<test id="s1-t6" name="Saved addresses" line="12">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-12-16T18:32:31.009955" elapsed="0.000133"/>
+</kw>
+<status status="PASS" start="2026-12-16T18:32:31.009776" elapsed="0.000361"/>
+</test>
+<test id="s1-t7" name="Remove item" line="14">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-12-16T18:32:31.010347" elapsed="0.000105"/>
+</kw>
+<status status="PASS" start="2026-12-16T18:32:31.010202" elapsed="0.000311"/>
+</test>
+<test id="s1-t8" name="Guest checkout" line="16">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-12-16T18:32:31.010716" elapsed="0.000134"/>
+</kw>
+<status status="PASS" start="2026-12-16T18:32:31.010603" elapsed="0.000290"/>
+</test>
+<test id="s1-t9" name="Local pickup" line="18">
+<kw name="Skip" owner="BuiltIn">
+<msg time="2026-12-16T18:32:31.011228" level="SKIP">Offline</msg>
+<arg>Offline</arg>
+<doc>Stops the current test or task and sets its status to SKIP.</doc>
+<status status="SKIP" start="2026-12-16T18:32:31.011073" elapsed="0.000195">Offline</status>
+</kw>
+<status status="SKIP" start="2026-12-16T18:32:31.010967" elapsed="0.000362">Offline</status>
+</test>
+<test id="s1-t10" name="Tax calculation" line="20">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-12-16T18:32:31.011532" elapsed="0.000129"/>
+</kw>
+<status status="PASS" start="2026-12-16T18:32:31.011399" elapsed="0.000306"/>
+</test>
+<test id="s1-t11" name="Update cart" line="22">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-12-16T18:32:31.011885" elapsed="0.000098"/>
+</kw>
+<status status="PASS" start="2026-12-16T18:32:31.011764" elapsed="0.000260"/>
+</test>
+<status status="PASS" start="2026-12-16T18:32:30.983291" elapsed="0.028903"/>
+</suite>
+<statistics>
+<total>
+<stat pass="9" fail="0" skip="2">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Checkout" id="s1" pass="9" fail="0" skip="2">Checkout</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

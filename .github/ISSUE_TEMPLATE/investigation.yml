@@ -1,0 +1,29 @@
+name: Investigation feedback
+description: Explain how a finding helped or led you in the wrong direction.
+body:
+  - type: markdown
+    attributes:
+      value: "Keep details synthetic. Follow SECURITY.md privately for security concerns."
+  - type: textarea
+    id: task
+    attributes:
+      label: Which decision were you trying to make?
+      description: Include your usual Robot workflow and the RobotLens command.
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Did the Robot log confirm the lead?
+      options:
+        - Confirmed
+        - Misleading
+        - No useful lead
+        - Still investigating
+    validations:
+      required: true
+  - type: textarea
+    id: improvement
+    attributes:
+      label: What helped or what was missing?
+      description: Approximate investigation time with and without the tool is welcome.

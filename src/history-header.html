@@ -1,0 +1,19 @@
+<main>
+<h1>Run history</h1>
+<nav aria-label="History filters"></nav>
+<h2>Pass rate by run</h2>
+<small>Oldest first · Skipped and missing tests excluded · Select a run for counts</small>
+<section id="trend" aria-label="Pass rate by run"></section>
+<p id="run" aria-live="polite"></p>
+<h2>Test history</h2>
+<div class="tools">
+<input id="query" type="search" placeholder="Search tests or suites" aria-label="Search tests or suites">
+<select id="category" aria-label="Category"></select>
+<select id="order" aria-label="Order"><option value="changes">Most changes</option><option value="fail">Most failures</option><option value="mean_seconds">Slowest average</option><option value="suite">Suite and test name</option></select>
+</div>
+<p class="key">P passed · F failed · S skipped · – missing &nbsp; | &nbsp; Flaky candidates changed between pass and fail at least twice.</p>
+<section><div id="notice">Enable JavaScript to view a complete report.</div>
+<div id="list"></div><footer><span id="range" aria-live="polite"></span><button id="prev">Previous</button><button id="next">Next</button></footer></section>
+<p class="key">Categories use observed outcomes across all runs. A change in code or environment can also explain a reversal.</p>
+</main>
+<script type="application/jsonl" id="records">

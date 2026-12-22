@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.12.14 on linux)" generated="2026-12-16T18:14:22.109770" rpa="false" schemaversion="5">
+<suite id="s1" name="Demo" source="demo.robot">
+<test id="s1-t1" name="Passing case" line="2">
+<kw name="Run Keyword And Expect Error" owner="BuiltIn">
+<kw name="Fail" owner="BuiltIn">
+<msg time="2026-12-16T18:14:22.133981" level="FAIL">expected</msg>
+<arg>expected</arg>
+<doc>Fails the test or task with the given message and optionally alters its tags.</doc>
+<status status="FAIL" start="2026-12-16T18:14:22.133720" elapsed="0.000387">expected</status>
+</kw>
+<arg>expected</arg>
+<arg>Fail</arg>
+<arg>expected</arg>
+<doc>Runs the keyword and checks that the expected error occurred.</doc>
+<status status="PASS" start="2026-12-16T18:14:22.133377" elapsed="0.000864"/>
+</kw>
+<status status="PASS" start="2026-12-16T18:14:22.132882" elapsed="0.001433"/>
+</test>
+<test id="s1-t2" name="Example failure &amp; unicode ✓" line="5">
+<kw name="Fail" owner="BuiltIn">
+<msg time="2026-12-16T18:14:22.134845" level="FAIL">Expected &lt;green&gt; &amp; got "red"
+Second line</msg>
+<arg>Expected &lt;green&gt; &amp; got "red"\nSecond line</arg>
+<doc>Fails the test or task with the given message and optionally alters its tags.</doc>
+<status status="FAIL" start="2026-12-16T18:14:22.134672" elapsed="0.000215">Expected &lt;green&gt; &amp; got "red"
+Second line</status>
+</kw>
+<status status="FAIL" start="2026-12-16T18:14:22.134446" elapsed="0.000528">Expected &lt;green&gt; &amp; got "red"
+Second line</status>
+</test>
+<test id="s1-t3" name="Skipped case" line="8">
+<kw name="Skip" owner="BuiltIn">
+<msg time="2026-12-16T18:14:22.135307" level="SKIP">Offline</msg>
+<arg>Offline</arg>
+<doc>Stops the current test or task and sets its status to SKIP.</doc>
+<status status="SKIP" start="2026-12-16T18:14:22.135180" elapsed="0.000158">Offline</status>
+</kw>
+<status status="SKIP" start="2026-12-16T18:14:22.135055" elapsed="0.000344">Offline</status>
+</test>
+<status status="FAIL" start="2026-12-16T18:14:22.110659" elapsed="0.024939"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="1" skip="1">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Demo" id="s1" pass="1" fail="1" skip="1">Demo</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

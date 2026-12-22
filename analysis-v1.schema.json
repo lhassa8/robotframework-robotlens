@@ -1,0 +1,265 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RobotLens investigation record, format 1",
+  "$defs": {
+    "trace": {
+      "type": "object",
+      "required": [
+        "phase",
+        "keywords"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "phase": {
+          "enum": [
+            "Suite setup",
+            "Suite teardown",
+            "Test setup",
+            "Test body",
+            "Test teardown"
+          ]
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "required": [
+        "id",
+        "status",
+        "message",
+        "trace"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "SKIP"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "trace": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/trace"
+          }
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "format",
+        "file",
+        "baseline",
+        "total",
+        "skip",
+        "fail",
+        "groups",
+        "changes",
+        "exact",
+        "pass"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "analysis"
+        },
+        "format": {
+          "const": 1
+        },
+        "file": {
+          "type": "string"
+        },
+        "baseline": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skip": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fail": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "groups": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "changes": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "observed",
+              "unchanged",
+              "regression",
+              "changed_failure",
+              "now_failing",
+              "recovered",
+              "now_skipped",
+              "now_passing",
+              "added",
+              "removed"
+            ]
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "exact": {
+          "type": "boolean"
+        },
+        "pass": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "size",
+        "attention",
+        "pattern",
+        "trace"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "group"
+        },
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "attention": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pattern": {
+          "type": "string"
+        },
+        "trace": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/trace"
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "group",
+        "case"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "case"
+        },
+        "group": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "case": {
+          "type": "object",
+          "required": [
+            "suite",
+            "name",
+            "change",
+            "before",
+            "after"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "suite": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "name": {
+              "type": "string"
+            },
+            "change": {
+              "enum": [
+                "observed",
+                "unchanged",
+                "regression",
+                "changed_failure",
+                "now_failing",
+                "recovered",
+                "now_skipped",
+                "now_passing",
+                "added",
+                "removed"
+              ]
+            },
+            "before": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/outcome"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "after": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/outcome"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

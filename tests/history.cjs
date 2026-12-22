@@ -1,0 +1,25 @@
+// Run only on the bundled, locally generated example.
+const assert=require('node:assert/strict');
+const {JSDOM}=require('jsdom');
+const html=require('node:fs').readFileSync(__dirname+'/../examples/history.html','utf8');
+const doc=new JSDOM(html,{runScripts:'dangerously'}).window.document;
+const $=s=>doc.querySelector(s), count=s=>doc.querySelectorAll(s).length;
+assert.equal(count('#trend button'),7);
+assert.equal(count('article'),12);
+assert.match($('#trend button').textContent,/90%9 of 10/);
+assert.match($('#trend button').getAttribute('aria-label'),/9 of 10/);
+assert.match($('article').textContent,/4 of 6/);
+assert.equal($('.row b').textContent,'Refresh access token');
+assert.equal($('.timeline').textContent,'PFPPSFP');
+$('#trend button').click();
+assert.match($('#run').textContent,/Run 1 .*9 passed/);
+$('[data-key="flaky"]').click();
+assert.equal(count('article'),1);
+$('[data-key="regressed"]').click();
+assert.equal($('.row b').textContent,'Apply discount');
+$('#query').value='pickup';$('#query').oninput();
+assert.equal(count('article'),0);
+$('#category').value='no_outcome';$('#category').onchange();
+assert.equal($('.timeline').textContent,'SSSSSSS');
+assert.match($('article').textContent,/No passes or failures/);
+console.log('Dashboard interactions passed');

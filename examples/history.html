@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Test results · RobotLens</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:#182d42;font:15px/1.5 system-ui,sans-serif}
+main,header div{width:min(1080px,92%);margin:auto}header{background:#11283d;color:white;padding:18px 0}
+header div,nav,.tools,footer,.bar,.row{display:flex;align-items:center;gap:12px}
+header b{font-size:20px;letter-spacing:-.6px}header span{margin-left:auto;font:13px monospace;color:#b9d1dc}
+svg{width:29px;height:29px}h1{font-size:clamp(26px,5vw,38px);letter-spacing:-1.2px;margin:30px 0 18px}
+nav{display:grid;grid-template-columns:repeat(4,1fr)}button,select,input{font:inherit;color:inherit;border-radius:8px;border:1px solid #d2dbe4;background:white;padding:9px 13px;min-width:0}
+button,select,summary{cursor:pointer}button:hover,select:hover{background:#f7fafa}button:disabled{opacity:.45;cursor:default}
+nav button{padding:14px 18px;text-align:left;font-weight:550;color:#526478}nav strong{display:block;font:650 30px/1.3 system-ui;color:#142e44;font-variant-numeric:tabular-nums}
+[aria-pressed=true]{box-shadow:0 0 0 2px #18647b;border-color:transparent}i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--c,#48657d)}
+.PASS{--c:#05856a;--bg:#dff7ef}.FAIL{--c:#b63245;--bg:#ffeaed}.SKIP{--c:#915d0a;--bg:#fff1cd}
+.bar{gap:2px;height:8px;border-radius:6px;overflow:hidden;margin:18px 0 30px}.bar div{height:100%;background:var(--c)}
+.tools{flex-wrap:wrap;margin-bottom:14px}input{flex:2 1 240px}select{flex:1 1 150px;max-width:100%}
+section{background:white;border-radius:12px;border:1px solid #dce3ea;overflow:hidden}
+article+article,footer{border-top:1px solid #e5eaf0}.row{padding:16px 20px}.row>div{flex:1;min-width:0;overflow-wrap:anywhere}
+small,footer,.time{color:#54687c;font-size:13px}small{display:block;margin-top:3px}.badge{color:var(--c);background:var(--bg);font:bold 12px monospace;border-radius:5px;text-align:center;width:54px;padding:5px}
+.time{font-family:monospace}details{padding:0 20px 14px}summary{font-size:14px;color:#146077}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7fa;padding:14px;border-radius:8px}
+h2{font-size:20px;margin:26px 0 4px}h2+.tools{margin-top:14px}
+#trend{display:flex;overflow-x:auto;gap:10px;padding:12px;margin:10px 0}
+#trend button{flex:1 0 108px;text-align:left}#trend b{font-size:20px}
+#trend span,#trend i{height:7px;display:block;border-radius:5px}
+#trend span{background:#dfe8ed;margin:8px 0 3px}#trend i{background:#088770}
+#run,.key{font-size:14px;color:#465f75;overflow-wrap:anywhere}
+.timeline{display:flex;overflow-x:auto;margin:0 18px;gap:5px;padding-bottom:4px}
+.timeline span{flex:none;text-align:center;width:28px;line-height:28px;border-radius:5px;font:600 14px/28px monospace;background:var(--bg,#edf1f6);color:var(--c,#54687c)}
+article>small{margin:6px 18px 18px}.category{font-size:13px;color:#426177}
+.flaky{color:#8c4f00}.regressed,.failing{color:#b63245}.passing,.recovered{color:#05856a}
+footer{padding:12px 16px}footer span{margin-right:auto}#notice{padding:16px}footer button{padding:6px 10px}
+@media(max-width:600px){nav{grid-template-columns:1fr 1fr}.row{padding:12px;gap:8px}.time{font-size:11px}footer{gap:5px}main{padding-bottom:24px}}
+</style></head><body>
+<header><div><svg viewBox="0 0 32 32" fill="none" stroke="#69e6cb" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="13" cy="13" r="10"/><path d="m9 13 3 3 5-6M21 21l8 8"/></svg><b>RobotLens</b><span id="sources"></span></div></header>
+<main>
+<h1>Run history</h1>
+<nav aria-label="History filters"></nav>
+<h2>Pass rate by run</h2>
+<small>Oldest first · Skipped and missing tests excluded · Select a run for counts</small>
+<section id="trend" aria-label="Pass rate by run"></section>
+<p id="run" aria-live="polite"></p>
+<h2>Test history</h2>
+<div class="tools">
+<input id="query" type="search" placeholder="Search tests or suites" aria-label="Search tests or suites">
+<select id="category" aria-label="Category"></select>
+<select id="order" aria-label="Order"><option value="changes">Most changes</option><option value="fail">Most failures</option><option value="mean_seconds">Slowest average</option><option value="suite">Suite and test name</option></select>
+</div>
+<p class="key">P passed · F failed · S skipped · – missing &nbsp; | &nbsp; Flaky candidates changed between pass and fail at least twice.</p>
+<section><div id="notice">Enable JavaScript to view a complete report.</div>
+<div id="list"></div><footer><span id="range" aria-live="polite"></span><button id="prev">Previous</button><button id="next">Next</button></footer></section>
+<p class="key">Categories use observed outcomes across all runs. A change in code or environment can also explain a reversal.</p>
+</main>
+<script type="application/jsonl" id="records">
+{"fail":1,"file":"examples/history/run-01.xml","pass":9,"pass_rate":0.9,"run":1,"skip":1,"total":11,"type":"run"}
+{"fail":2,"file":"examples/history/run-02.xml","pass":8,"pass_rate":0.8,"run":2,"skip":1,"total":11,"type":"run"}
+{"fail":0,"file":"examples/history/run-03.xml","pass":10,"pass_rate":1.0,"run":3,"skip":2,"total":12,"type":"run"}
+{"fail":0,"file":"examples/history/run-04.xml","pass":9,"pass_rate":1.0,"run":4,"skip":2,"total":11,"type":"run"}
+{"fail":1,"file":"examples/history/run-05.xml","pass":9,"pass_rate":0.9,"run":5,"skip":2,"total":12,"type":"run"}
+{"fail":2,"file":"examples/history/run-06.xml","pass":9,"pass_rate":0.8181818181818182,"run":6,"skip":1,"total":12,"type":"run"}
+{"fail":1,"file":"examples/history/run-07.xml","pass":10,"pass_rate":0.9090909090909091,"run":7,"skip":1,"total":12,"type":"run"}
+{"category":"regressed","changes":1,"fail":3,"flaky":false,"mean_seconds":0.0004778571428571428,"missing":0,"name":"Apply discount","pass":4,"pass_rate":0.5714285714285714,"skip":0,"suite":["Checkout"],"timed_runs":7,"timeline":"PPPPFFF","type":"test"}
+{"category":"passing","changes":0,"fail":0,"flaky":false,"mean_seconds":0.0002843333333333333,"missing":0,"name":"Card validation","pass":6,"pass_rate":1.0,"skip":1,"suite":["Checkout"],"timed_runs":6,"timeline":"PPPSPPP","type":"test"}
+{"category":"passing","changes":0,"fail":0,"flaky":false,"mean_seconds":0.0002943333333333333,"missing":1,"name":"Email receipt","pass":6,"pass_rate":1.0,"skip":0,"suite":["Checkout"],"timed_runs":6,"timeline":"PPP-PPP","type":"test"}
+{"category":"passing","changes":0,"fail":0,"flaky":false,"mean_seconds":0.0002541428571428572,"missing":0,"name":"Guest checkout","pass":7,"pass_rate":1.0,"skip":0,"suite":["Checkout"],"timed_runs":7,"timeline":"PPPPPPP","type":"test"}
+{"category":"no_outcome","changes":0,"fail":0,"flaky":false,"mean_seconds":null,"missing":0,"name":"Local pickup","pass":0,"pass_rate":null,"skip":7,"suite":["Checkout"],"timed_runs":0,"timeline":"SSSSSSS","type":"test"}
+{"category":"recovered","changes":1,"fail":2,"flaky":false,"mean_seconds":0.00041099999999999996,"missing":0,"name":"Payment confirmation","pass":4,"pass_rate":0.6666666666666666,"skip":1,"suite":["Checkout"],"timed_runs":6,"timeline":"FFSPPPP","type":"test"}
+{"category":"flaky","changes":4,"fail":2,"flaky":true,"mean_seconds":0.0008156666666666667,"missing":0,"name":"Refresh access token","pass":4,"pass_rate":0.6666666666666666,"skip":1,"suite":["Checkout"],"timed_runs":6,"timeline":"PFPPSFP","type":"test"}
+{"category":"passing","changes":0,"fail":0,"flaky":false,"mean_seconds":0.00029385714285714285,"missing":0,"name":"Remove item","pass":7,"pass_rate":1.0,"skip":0,"suite":["Checkout"],"timed_runs":7,"timeline":"PPPPPPP","type":"test"}
+{"category":"passing","changes":0,"fail":0,"flaky":false,"mean_seconds":0.0002986,"missing":2,"name":"Saved addresses","pass":5,"pass_rate":1.0,"skip":0,"suite":["Checkout"],"timed_runs":5,"timeline":"--PPPPP","type":"test"}
+{"category":"passing","changes":0,"fail":0,"flaky":false,"mean_seconds":0.000325,"missing":0,"name":"Shipping estimate","pass":7,"pass_rate":1.0,"skip":0,"suite":["Checkout"],"timed_runs":7,"timeline":"PPPPPPP","type":"test"}
+{"category":"passing","changes":0,"fail":0,"flaky":false,"mean_seconds":0.0002717142857142857,"missing":0,"name":"Tax calculation","pass":7,"pass_rate":1.0,"skip":0,"suite":["Checkout"],"timed_runs":7,"timeline":"PPPPPPP","type":"test"}
+{"category":"passing","changes":0,"fail":0,"flaky":false,"mean_seconds":0.00025857142857142854,"missing":0,"name":"Update cart","pass":7,"pass_rate":1.0,"skip":0,"suite":["Checkout"],"timed_runs":7,"timeline":"PPPPPPP","type":"test"}
+</script>
+<script>
+'use strict';
+document.title='Run history · RobotLens';
+const el=id=>document.getElementById(id);
+function make(tag,text,cls=''){
+  const n=document.createElement(tag);
+  if(text!==undefined)n.textContent=text;
+  n.className=cls;
+  return n;
+}
+const runs=[],tests=[];
+for(const line of el('records').textContent.split('\n')){
+  if(!line)continue;
+  const row=JSON.parse(line);
+  (row.type==='run'?runs:tests).push(row);
+}
+el('records').remove();
+el('sources').textContent=runs.length+' runs';
+const percent=r=>r===null?'—':Number((r*100).toFixed(1))+'%';
+const labels={all:'All tests',flaky:'Flaky candidates',regressed:'Regressed',recovered:'Recovered',passing:'Passing',failing:'Failing',no_outcome:'No outcome'};
+const select=el('category');
+for(const [key,label] of Object.entries(labels)){
+  select.add(new Option(label,key));
+  if(!['all','flaky','regressed','recovered'].includes(key))continue;
+  const b=make('button',label);
+  b.dataset.key=key;
+  b.append(make('strong',key==='all'?tests.length:tests.filter(t=>t.category===key).length));
+  b.onclick=()=>{select.value=key;filter()};
+  document.querySelector('nav').append(b);
+}
+function fraction(r){
+  const total=r.pass+r.fail;
+  return total ? r.pass+' of '+total : 'No passes or failures';
+}
+function pick(i){
+  const r=runs[i];
+  el('run').textContent='Run '+r.run+' · '+r.file+' · '+r.pass+' passed · '+r.fail+' failed · '+r.skip+' skipped';
+  for(const b of el('trend').children)b.setAttribute('aria-pressed',String(b===el('trend').children[i]));
+}
+runs.forEach((r,i)=>{
+  const b=make('button'),track=make('span'),fill=make('i');
+  b.title=r.file;
+  b.setAttribute('aria-label','Run '+r.run+', pass rate '+(r.pass_rate===null?'unavailable':percent(r.pass_rate)) + ', ' + fraction(r));
+  fill.style.width=percent(r.pass_rate??0);
+  track.append(fill);
+  b.append(make('small','Run '+r.run),make('b',percent(r.pass_rate)),make('small',fraction(r)),track);
+  b.onclick=()=>pick(i);
+  el('trend').append(b);
+});
+pick(runs.length-1);
+el('trend').scrollLeft=el('trend').scrollWidth;
+const state={P:'PASS',F:'FAIL',S:'SKIP','-':'MISSING'};
+let results=[],page=0;
+function render(){
+  const start=25*page,end=Math.min(start+25,results.length);
+  el('list').replaceChildren();
+  for(const t of results.slice(start,end)){
+    const a=make('article'),row=make('div',undefined,'row'),info=make('div');
+    info.append(make('b',t.name),make('small',t.suite.join(' / ')));
+    const avg=t.mean_seconds===null?'—':t.mean_seconds.toFixed(3)+' s';
+    const stats=make('small',t.changes+(t.changes===1?' change · ':' changes · ')+percent(t.pass_rate)+' passed ('+fraction(t)+') · '+avg+' avg');
+    const timeline=make('div',undefined,'timeline');
+    for(let i=0;i<t.timeline.length;i++){
+      const ch=t.timeline[i],cell=make('span',ch==='-'?'–':ch,state[ch]);
+      cell.title='Run '+(i+1)+' · '+runs[i].file+' · '+state[ch];
+      cell.setAttribute('aria-label',cell.title);
+      timeline.append(cell);
+    }
+    row.append(info,make('strong',labels[t.category],'category '+t.category));
+    a.append(row,timeline,stats);
+    el('list').append(a);
+  }
+  el('notice').hidden=results.length>0;
+  el('notice').textContent='No matching tests.';
+  el('range').textContent=(end?start+1:0)+'–'+end+' of '+results.length;
+  el('prev').disabled=!page;
+  el('next').disabled=end===results.length;
+}
+function filter(){
+  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',String(b.dataset.key===select.value));
+  const q=el('query').value.trim().toLowerCase(),key=el('order').value;
+  results=tests.filter(t=>(select.value==='all'||select.value===t.category)&&
+    (!q||[t.name,...t.suite].some(s=>s.toLowerCase().includes(q))));
+  if(key!=='suite')results.sort((a,b)=>(b[key]??-1)-(a[key]??-1));
+  page=0;render();
+}
+el('query').oninput=select.onchange=el('order').onchange=filter;
+el('prev').onclick=()=>{page--;render()};
+el('next').onclick=()=>{page++;render()};
+filter();
+</script></body></html>

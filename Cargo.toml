@@ -1,0 +1,17 @@
+[package]
+name = "robotlens"
+version = "1.0.0-rc.6"
+edition = "2021"
+license = "MIT"
+publish = false
+description = "Stream Robot Framework XML results into summaries, failure lists and JSON Lines"
+
+[dependencies]
+quick-xml = "=0.42.0"
+serde_json = "1"
+tempfile = { version = "=3.27.0", default-features = false }
+serde = { version = "1", features = ["derive","rc"] }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1

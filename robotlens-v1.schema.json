@@ -1,0 +1,292 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RobotLens v1 JSON Lines record",
+  "$defs": {
+    "summary": {
+      "type": "object",
+      "required": [
+        "file",
+        "total",
+        "pass",
+        "fail",
+        "skip"
+      ],
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pass": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fail": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skip": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "required": [
+        "suite",
+        "name",
+        "file",
+        "id",
+        "status",
+        "message",
+        "elapsed_seconds"
+      ],
+      "properties": {
+        "suite": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "name": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "SKIP"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "elapsed_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "change": {
+      "type": "object",
+      "required": [
+        "suite",
+        "name",
+        "before",
+        "after"
+      ],
+      "properties": {
+        "suite": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "name": {
+          "type": "string"
+        },
+        "before": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "SKIP",
+            null
+          ]
+        },
+        "after": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "SKIP",
+            null
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "not": {
+        "properties": {
+          "before": {
+            "type": "null"
+          },
+          "after": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "required": [
+        "file",
+        "total",
+        "pass",
+        "fail",
+        "skip",
+        "run",
+        "type",
+        "pass_rate"
+      ],
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pass": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fail": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skip": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "run": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "type": {
+          "const": "run"
+        },
+        "pass_rate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "test": {
+      "type": "object",
+      "required": [
+        "suite",
+        "name",
+        "type",
+        "category",
+        "timeline",
+        "flaky",
+        "changes",
+        "pass",
+        "fail",
+        "skip",
+        "missing",
+        "pass_rate",
+        "mean_seconds",
+        "timed_runs"
+      ],
+      "properties": {
+        "suite": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "const": "test"
+        },
+        "category": {
+          "enum": [
+            "passing",
+            "failing",
+            "recovered",
+            "regressed",
+            "flaky",
+            "no_outcome"
+          ]
+        },
+        "timeline": {
+          "type": "string",
+          "pattern": "^[PFS-]{2,}$"
+        },
+        "flaky": {
+          "type": "boolean"
+        },
+        "changes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pass": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fail": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skip": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missing": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pass_rate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "mean_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "timed_runs": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/summary"
+    },
+    {
+      "$ref": "#/$defs/result"
+    },
+    {
+      "$ref": "#/$defs/change"
+    },
+    {
+      "$ref": "#/$defs/run"
+    },
+    {
+      "$ref": "#/$defs/test"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.12.14 on linux)" generated="2026-12-16T18:32:31.491434" rpa="false" schemaversion="5">
+<suite id="s1" name="Checkout" source="checkout.robot">
+<test id="s1-t1" name="Refresh access token" line="2">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-12-16T18:32:31.510917" elapsed="0.000181"/>
+</kw>
+<status status="PASS" start="2026-12-16T18:32:31.510447" elapsed="0.000732"/>
+</test>
+<test id="s1-t2" name="Apply discount" line="4">
+<kw name="Fail" owner="BuiltIn">
+<msg time="2026-12-16T18:32:31.511769" level="FAIL">Example error</msg>
+<arg>Example error</arg>
+<doc>Fails the test or task with the given message and optionally alters its tags.</doc>
+<status status="FAIL" start="2026-12-16T18:32:31.511517" elapsed="0.000411">Example error</status>
+</kw>
+<status status="FAIL" start="2026-12-16T18:32:31.511273" elapsed="0.000753">Example error</status>
+</test>
+<test id="s1-t3" name="Payment confirmation" line="6">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-12-16T18:32:31.512242" elapsed="0.000111"/>
+</kw>
+<status status="PASS" start="2026-12-16T18:32:31.512115" elapsed="0.000285"/>
+</test>
+<test id="s1-t4" name="Shipping estimate" line="8">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-12-16T18:32:31.512727" elapsed="0.000191"/>
+</kw>
+<status status="PASS" start="2026-12-16T18:32:31.512467" elapsed="0.000506"/>
+</test>
+<test id="s1-t5" name="Card validation" line="10">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-12-16T18:32:31.513162" elapsed="0.000098"/>
+</kw>
+<status status="PASS" start="2026-12-16T18:32:31.513042" elapsed="0.000261"/>
+</test>
+<test id="s1-t6" name="Email receipt" line="12">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-12-16T18:32:31.513788" elapsed="0.000190"/>
+</kw>
+<status status="PASS" start="2026-12-16T18:32:31.513537" elapsed="0.000521"/>
+</test>
+<test id="s1-t7" name="Saved addresses" line="14">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-12-16T18:32:31.514250" elapsed="0.000095"/>
+</kw>
+<status status="PASS" start="2026-12-16T18:32:31.514128" elapsed="0.000259"/>
+</test>
+<test id="s1-t8" name="Remove item" line="16">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-12-16T18:32:31.514551" elapsed="0.000150"/>
+</kw>
+<status status="PASS" start="2026-12-16T18:32:31.514446" elapsed="0.000380"/>
+</test>
+<test id="s1-t9" name="Guest checkout" line="18">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-12-16T18:32:31.515017" elapsed="0.000096"/>
+</kw>
+<status status="PASS" start="2026-12-16T18:32:31.514898" elapsed="0.000257"/>
+</test>
+<test id="s1-t10" name="Local pickup" line="20">
+<kw name="Skip" owner="BuiltIn">
+<msg time="2026-12-16T18:32:31.515452" level="SKIP">Offline</msg>
+<arg>Offline</arg>
+<doc>Stops the current test or task and sets its status to SKIP.</doc>
+<status status="SKIP" start="2026-12-16T18:32:31.515317" elapsed="0.000180">Offline</status>
+</kw>
+<status status="SKIP" start="2026-12-16T18:32:31.515211" elapsed="0.000351">Offline</status>
+</test>
+<test id="s1-t11" name="Tax calculation" line="22">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-12-16T18:32:31.515793" elapsed="0.000181"/>
+</kw>
+<status status="PASS" start="2026-12-16T18:32:31.515674" elapsed="0.000351"/>
+</test>
+<test id="s1-t12" name="Update cart" line="24">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-12-16T18:32:31.516197" elapsed="0.000090"/>
+</kw>
+<status status="PASS" start="2026-12-16T18:32:31.516087" elapsed="0.000239"/>
+</test>
+<status status="FAIL" start="2026-12-16T18:32:31.492049" elapsed="0.024461"/>
+</suite>
+<statistics>
+<total>
+<stat pass="10" fail="1" skip="1">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Checkout" id="s1" pass="10" fail="1" skip="1">Checkout</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

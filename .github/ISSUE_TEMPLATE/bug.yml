@@ -1,0 +1,26 @@
+name: Reproducible problem
+description: Report incorrect output or a broken workflow with synthetic data.
+body:
+  - type: markdown
+    attributes:
+      value: "For security concerns follow SECURITY.md privately. Never attach production XML, logs, screenshots, personal paths or credentials."
+  - type: input
+    id: environment
+    attributes:
+      label: RobotLens version, Robot Framework version, OS and shell
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps using invented test names and placeholder paths
+      description: Include the command, exit code and whether you used an extracted package.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what did you observe?
+      description: Compare with the original Robot outcome when possible.
+    validations:
+      required: true

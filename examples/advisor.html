@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>RobotLens · Run advisor</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6fa;color:#152f47;font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+header{background:#10283c;color:white}
+header div, main{max-width:1060px;margin:auto;padding:22px 5%}
+header div{display:flex;align-items:center;justify-content:space-between}
+header b{color:#6cf0d4}
+h1{letter-spacing:-1.2px;font-size:clamp(28px,5vw,44px);margin:8px 0}
+h2{margin:4px 0;font-size:20px}
+p{margin:9px 0}
+#stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:24px 0}
+#stats div,article{background:white;border:1px solid #d3e0eb;border-radius:12px;padding:18px}
+#stats b{display:block;font-size:24px}
+small,#stats span{color:#53677b}
+article{margin:12px 0;border-left:5px solid #077c72}
+article[data-kind="possible regression"],article[data-kind="recursion"]{border-left-color:#af401d}
+article b{color:#00685e;font-size:13px;text-transform:uppercase;letter-spacing:1px}
+article code{color:#194b77}
+input,select{font:inherit;background:white;border:1px solid #9caebf;border-radius:7px;padding:9px;max-width:100%;margin:5px 0}
+input{width:min(430px,100%)}
+.caution{padding:12px;background:#fff1d6;color:#713900;border-radius:8px}
+</style></head><body>
+<header><div><b>◉ RobotLens</b><span>Offline advisor</span></div></header>
+<main><h1>Where to look first</h1>
+<p>Check these leads against the original Robot logs. Findings can cover the same tests. Use the Failed count above the findings instead of adding their totals.</p>
+<div id="stats"></div><div id="warnings"></div>
+<input type="search" id="find" aria-label="Find evidence" placeholder="Search keywords, examples or source files">
+<select id="category" aria-label="Finding type"><option value="">All findings</option></select>
+<p id="count" role="status"></p><section id="cards"></section>
+<small>Measured keyword time excludes nested calls. Parallel workers can overlap. Check the matching source revision before editing.</small>
+<noscript>Enable JavaScript locally to view the report.</noscript></main>
+<script type="application/json" id="data">
+{"format":1,"tests":3,"failed":0,"prior_runs":1,"measured_us":2124284,"omitted":0,"warnings":["Fewer than three prior runs. Differences are observations only."],"findings":[{"kind":"fixed wait","subject":"BuiltIn.Sleep","evidence":"0.51s across 5 calls · 23.8% of measured self time · 1 test containing calls","action":"Check whether the test requires a specific delay. Try a readiness check or shorter wait in isolation. Repeat on each backend. Savings may be smaller than measured time.","source":null,"metrics":{"calls":5,"examples":["Wait for checkout"],"self_us":505899,"tests":1}},{"kind":"increase","subject":"Shop.Get Catalog","evidence":"+0.818s vs 0.163s median · 0.982s now · 1 of 1 prior runs measured · calls 8 → 8 · +0.000s from count, +0.818s from average","action":"Compare inputs, retries, environment and worker counts. Confirm the change in repeated runs.","source":null,"metrics":{"average_us":818345.0,"calls_us":0.0,"current_us":981523.0,"delta_us":818345.0,"mad_us":0.0,"median_us":163178.0,"prior_measured":1}},{"kind":"increase","subject":"Shop.Verify Inventory","evidence":"+0.509s vs 0.101s median · 0.610s now · 1 of 1 prior runs measured · calls 4 → 24 · +0.506s from count, +0.003s from average","action":"Compare inputs, retries, environment and worker counts. Confirm the change in repeated runs.","source":null,"metrics":{"average_us":2818.0,"calls_us":506380.0,"current_us":610474.0,"delta_us":509198.0,"mad_us":0.0,"median_us":101276.0,"prior_measured":1}}],"hidden":0}</script><script>
+'use strict';
+const el=id=>document.getElementById(id);
+const data=JSON.parse(el('data').textContent);
+function node(tag,text,cls){
+  const n=document.createElement(tag);
+  if(text!==undefined)n.textContent=text;
+  if(cls)n.className=cls;
+  return n;
+}
+for(const [name,value] of [['Tests',data.tests],['Failed',data.failed],['Prior runs',data.prior_runs],['Self time',(data.measured_us/1e6).toFixed(2)+' s'],['Calls omitted',data.omitted]]){
+  const box=node('div');
+  box.append(node('span',name),node('b',value));
+  el('stats').append(box);
+}
+for(const w of data.warnings)el('warnings').append(node('p',w,'caution'));
+for(const kind of new Set(data.findings.map(f=>f.kind)))el('category').append(node('option',kind));
+function render(){
+  const target=el('cards'),q=el('find').value.toLowerCase().trim(),kind=el('category').value;
+  target.replaceChildren();
+  for(const f of data.findings){
+    if(kind&&kind!==f.kind)continue;
+    const box=finding(f);
+    if(box.textContent.toLowerCase().includes(q))target.append(box);
+  }
+  el('count').textContent=(data.findings.length?target.children.length+' of '+data.findings.length+' findings':'No prioritized findings. Check the original logs.')+(data.hidden?' · '+data.hidden+' additional findings omitted':'');
+}
+el('find').oninput=el('category').onchange=render;
+render();
+function finding(f) {
+  const box = node('article');
+  box.dataset.kind = f.kind;
+  box.append(node('b', f.kind), node('h2', f.subject), node('p', f.evidence));
+  if (f.source) box.append(node('code', 'Possible source · ' + f.source));
+  box.append(node('p', f.action));
+  if (f.metrics?.examples?.length)
+    box.append(node('small', 'Examples · ' + f.metrics.examples.join(' · ')));
+  return box;
+}
+</script></body></html>

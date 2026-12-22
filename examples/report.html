@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Test results · RobotLens</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:#182d42;font:15px/1.5 system-ui,sans-serif}
+main,header div{width:min(1080px,92%);margin:auto}header{background:#11283d;color:white;padding:18px 0}
+header div,nav,.tools,footer,.bar,.row{display:flex;align-items:center;gap:12px}
+header b{font-size:20px;letter-spacing:-.6px}header span{margin-left:auto;font:13px monospace;color:#b9d1dc}
+svg{width:29px;height:29px}h1{font-size:clamp(26px,5vw,38px);letter-spacing:-1.2px;margin:30px 0 18px}
+nav{display:grid;grid-template-columns:repeat(4,1fr)}button,select,input{font:inherit;color:inherit;border-radius:8px;border:1px solid #d2dbe4;background:white;padding:9px 13px;min-width:0}
+button,select,summary{cursor:pointer}button:hover,select:hover{background:#f7fafa}button:disabled{opacity:.45;cursor:default}
+nav button{padding:14px 18px;text-align:left;font-weight:550;color:#526478}nav strong{display:block;font:650 30px/1.3 system-ui;color:#142e44;font-variant-numeric:tabular-nums}
+[aria-pressed=true]{box-shadow:0 0 0 2px #18647b;border-color:transparent}i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--c,#48657d)}
+.PASS{--c:#05856a;--bg:#dff7ef}.FAIL{--c:#b63245;--bg:#ffeaed}.SKIP{--c:#915d0a;--bg:#fff1cd}
+.bar{gap:2px;height:8px;border-radius:6px;overflow:hidden;margin:18px 0 30px}.bar div{height:100%;background:var(--c)}
+.tools{flex-wrap:wrap;margin-bottom:14px}input{flex:2 1 240px}select{flex:1 1 150px;max-width:100%}
+section{background:white;border-radius:12px;border:1px solid #dce3ea;overflow:hidden}
+article+article,footer{border-top:1px solid #e5eaf0}.row{padding:16px 20px}.row>div{flex:1;min-width:0;overflow-wrap:anywhere}
+small,footer,.time{color:#54687c;font-size:13px}small{display:block;margin-top:3px}.badge{color:var(--c);background:var(--bg);font:bold 12px monospace;border-radius:5px;text-align:center;width:54px;padding:5px}
+.time{font-family:monospace}details{padding:0 20px 14px}summary{font-size:14px;color:#146077}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7fa;padding:14px;border-radius:8px}
+h2{font-size:20px;margin:26px 0 4px}h2+.tools{margin-top:14px}
+#trend{display:flex;overflow-x:auto;gap:10px;padding:12px;margin:10px 0}
+#trend button{flex:1 0 108px;text-align:left}#trend b{font-size:20px}
+#trend span,#trend i{height:7px;display:block;border-radius:5px}
+#trend span{background:#dfe8ed;margin:8px 0 3px}#trend i{background:#088770}
+#run,.key{font-size:14px;color:#465f75;overflow-wrap:anywhere}
+.timeline{display:flex;overflow-x:auto;margin:0 18px;gap:5px;padding-bottom:4px}
+.timeline span{flex:none;text-align:center;width:28px;line-height:28px;border-radius:5px;font:600 14px/28px monospace;background:var(--bg,#edf1f6);color:var(--c,#54687c)}
+article>small{margin:6px 18px 18px}.category{font-size:13px;color:#426177}
+.flaky{color:#8c4f00}.regressed,.failing{color:#b63245}.passing,.recovered{color:#05856a}
+footer{padding:12px 16px}footer span{margin-right:auto}#notice{padding:16px}footer button{padding:6px 10px}
+@media(max-width:600px){nav{grid-template-columns:1fr 1fr}.row{padding:12px;gap:8px}.time{font-size:11px}footer{gap:5px}main{padding-bottom:24px}}
+</style></head><body>
+<header><div><svg viewBox="0 0 32 32" fill="none" stroke="#69e6cb" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="13" cy="13" r="10"/><path d="m9 13 3 3 5-6M21 21l8 8"/></svg><b>RobotLens</b><span id="sources"></span></div></header>
+<main><h1>Test results</h1>
+<nav aria-label="Filter by status"></nav><div class="bar" aria-hidden="true"></div>
+<div class="tools"><input type="search" id="query" placeholder="Search tests, suites or messages" aria-label="Search results">
+<select id="file" aria-label="Input file"><option value="">All files</option></select>
+<select id="order" aria-label="Sort results"><option value="fail">Failures first</option><option value="time">Slowest first</option><option value="xml">Input order</option></select></div>
+<section><div id="notice">Loading results… If this remains visible, enable JavaScript or check the report is complete.</div>
+<div id="list"></div><footer><span id="range" aria-live="polite"></span><button id="prev">Previous</button><button id="next">Next</button></footer></section>
+</main>
+<script id="records" type="application/jsonl">
+["PASS",["Demo"],"Passing case","s1-t1",0.001433,""]
+["FAIL",["Demo"],"Example failure & unicode ✓","s1-t2",0.000528,"Expected \u003cgreen> & got \"red\"\nSecond line"]
+["SKIP",["Demo"],"Skipped case","s1-t3",0.000344,"Offline"]
+{"count":3,"file":"examples/output.xml"}
+</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const node=(tag,text,cls='')=>{
+  const n=document.createElement(tag);
+  if(text!==undefined)n.textContent=text;
+  n.className=cls;
+  return n;
+};
+const tests=[],files=[],records=el('records');
+for(const line of records.textContent.split('\n')){
+  if(!line)continue;
+  const r=JSON.parse(line);
+  if(Array.isArray(r)){
+    const [status,suite,name,id,time,message]=r;
+    tests.push({status,suite:suite.join(' / '),name,id,time,message,file:files.length});
+  }else{
+    el('file').add(new Option(r.file,files.length));
+    files.push(r.file);
+  }
+}
+records.remove();
+el('sources').textContent=files.length+(files.length===1?' file':' files');
+let status='ALL',page=0,results=[];
+const size=25,labels={ALL:'All tests',PASS:'Passed',FAIL:'Failed',SKIP:'Skipped'};
+const counts={ALL:tests.length,PASS:0,FAIL:0,SKIP:0};
+for(const t of tests)counts[t.status]++;
+for(const [key,label] of Object.entries(labels)){
+  const b=node('button',undefined,key);
+  b.dataset.status=key;
+  b.append(node('i'),label,node('strong',counts[key].toLocaleString()));
+  b.onclick=()=>{status=key;filter()};
+  document.querySelector('nav').append(b);
+  if(key!=='ALL' && counts[key]){
+    const segment=node('div',undefined,key);
+    segment.style.flex=counts[key];
+    document.querySelector('.bar').append(segment);
+  }
+}
+function render(){
+  const start=page*size,end=Math.min(start+size,results.length);
+  el('list').replaceChildren();
+  for(const t of results.slice(start,end)){
+    const article=node('article'),row=node('div',undefined,'row'),info=node('div');
+    info.append(node('b',t.name),node('small',[files[t.file],t.suite,t.id].join(' · ')));
+    row.append(node('span',t.status,'badge '+t.status),info,node('span',t.time===null?'—':t.time.toFixed(3)+' s','time'));
+    article.append(row);
+    if(t.message){
+      const details=node('details');
+      details.open=t.status==='FAIL';
+      details.append(node('summary','Message'),node('pre',t.message));
+      article.append(details);
+    }
+    el('list').append(article);
+  }
+  el('notice').hidden=results.length>0;
+  el('notice').textContent=tests.length?'No matching tests. Try another filter.':'No tests in these files.';
+  el('range').textContent=(end?start+1:0)+'–'+end+' of '+results.length;
+  el('prev').disabled=!page;
+  el('next').disabled=end===results.length;
+}
+function filter(){
+  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',String(b.dataset.status===status));
+  const q=el('query').value.trim().toLowerCase(),file=el('file').value;
+  results=tests.filter(t=>(status==='ALL'||t.status===status)&&(file===''||t.file===Number(file))&&
+    (!q||[t.name,t.suite,t.message,t.id,files[t.file]].some(s=>s.toLowerCase().includes(q))));
+  if(el('order').value==='fail')results.sort((a,b)=>(b.status==='FAIL')-(a.status==='FAIL'));
+  if(el('order').value==='time')results.sort((a,b)=>(b.time??-1)-(a.time??-1));
+  page=0;render();
+}
+el('query').oninput=el('file').onchange=el('order').onchange=filter;
+el('prev').onclick=()=>{page--;render()};
+el('next').onclick=()=>{page++;render()};
+filter();
+</script></body></html>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.12.14 on linux)" generated="2026-12-16T18:32:30.424629" rpa="false" schemaversion="5">
+<suite id="s1" name="Checkout" source="checkout.robot">
+<test id="s1-t1" name="Refresh access token" line="2">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-12-16T18:32:30.446687" elapsed="0.000206"/>
+</kw>
+<status status="PASS" start="2026-12-16T18:32:30.446211" elapsed="0.000763"/>
+</test>
+<test id="s1-t2" name="Apply discount" line="4">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-12-16T18:32:30.447219" elapsed="0.000115"/>
+</kw>
+<status status="PASS" start="2026-12-16T18:32:30.447073" elapsed="0.000313"/>
+</test>
+<test id="s1-t3" name="Payment confirmation" line="6">
+<kw name="Fail" owner="BuiltIn">
+<msg time="2026-12-16T18:32:30.447946" level="FAIL">Example error</msg>
+<arg>Example error</arg>
+<doc>Fails the test or task with the given message and optionally alters its tags.</doc>
+<status status="FAIL" start="2026-12-16T18:32:30.447665" elapsed="0.000382">Example error</status>
+</kw>
+<status status="FAIL" start="2026-12-16T18:32:30.447455" elapsed="0.000676">Example error</status>
+</test>
+<test id="s1-t4" name="Shipping estimate" line="8">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-12-16T18:32:30.448349" elapsed="0.000105"/>
+</kw>
+<status status="PASS" start="2026-12-16T18:32:30.448208" elapsed="0.000290"/>
+</test>
+<test id="s1-t5" name="Card validation" line="10">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-12-16T18:32:30.448690" elapsed="0.000127"/>
+</kw>
+<status status="PASS" start="2026-12-16T18:32:30.448559" elapsed="0.000302"/>
+</test>
+<test id="s1-t6" name="Email receipt" line="12">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-12-16T18:32:30.449026" elapsed="0.000082"/>
+</kw>
+<status status="PASS" start="2026-12-16T18:32:30.448920" elapsed="0.000226"/>
+</test>
+<test id="s1-t7" name="Remove item" line="14">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-12-16T18:32:30.449299" elapsed="0.000075"/>
+</kw>
+<status status="PASS" start="2026-12-16T18:32:30.449202" elapsed="0.000207"/>
+</test>
+<test id="s1-t8" name="Guest checkout" line="16">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-12-16T18:32:30.449562" elapsed="0.000122"/>
+</kw>
+<status status="PASS" start="2026-12-16T18:32:30.449464" elapsed="0.000264"/>
+</test>
+<test id="s1-t9" name="Local pickup" line="18">
+<kw name="Skip" owner="BuiltIn">
+<msg time="2026-12-16T18:32:30.450065" level="SKIP">Offline</msg>
+<arg>Offline</arg>
+<doc>Stops the current test or task and sets its status to SKIP.</doc>
+<status status="SKIP" start="2026-12-16T18:32:30.449904" elapsed="0.000207">Offline</status>
+</kw>
+<status status="SKIP" start="2026-12-16T18:32:30.449785" elapsed="0.000392">Offline</status>
+</test>
+<test id="s1-t10" name="Tax calculation" line="20">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-12-16T18:32:30.450353" elapsed="0.000091"/>
+</kw>
+<status status="PASS" start="2026-12-16T18:32:30.450243" elapsed="0.000240"/>
+</test>
+<test id="s1-t11" name="Update cart" line="22">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-12-16T18:32:30.450682" elapsed="0.000086"/>
+</kw>
+<status status="PASS" start="2026-12-16T18:32:30.450538" elapsed="0.000269"/>
+</test>
+<status status="FAIL" start="2026-12-16T18:32:30.425387" elapsed="0.025593"/>
+</suite>
+<statistics>
+<total>
+<stat pass="9" fail="1" skip="1">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Checkout" id="s1" pass="9" fail="1" skip="1">Checkout</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

@@ -1,0 +1,76 @@
+</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const node=(tag,text,cls='')=>{
+  const n=document.createElement(tag);
+  if(text!==undefined)n.textContent=text;
+  n.className=cls;
+  return n;
+};
+const tests=[],files=[],records=el('records');
+for(const line of records.textContent.split('\n')){
+  if(!line)continue;
+  const r=JSON.parse(line);
+  if(Array.isArray(r)){
+    const [status,suite,name,id,time,message]=r;
+    tests.push({status,suite:suite.join(' / '),name,id,time,message,file:files.length});
+  }else{
+    el('file').add(new Option(r.file,files.length));
+    files.push(r.file);
+  }
+}
+records.remove();
+el('sources').textContent=files.length+(files.length===1?' file':' files');
+let status='ALL',page=0,results=[];
+const size=25,labels={ALL:'All tests',PASS:'Passed',FAIL:'Failed',SKIP:'Skipped'};
+const counts={ALL:tests.length,PASS:0,FAIL:0,SKIP:0};
+for(const t of tests)counts[t.status]++;
+for(const [key,label] of Object.entries(labels)){
+  const b=node('button',undefined,key);
+  b.dataset.status=key;
+  b.append(node('i'),label,node('strong',counts[key].toLocaleString()));
+  b.onclick=()=>{status=key;filter()};
+  document.querySelector('nav').append(b);
+  if(key!=='ALL' && counts[key]){
+    const segment=node('div',undefined,key);
+    segment.style.flex=counts[key];
+    document.querySelector('.bar').append(segment);
+  }
+}
+function render(){
+  const start=page*size,end=Math.min(start+size,results.length);
+  el('list').replaceChildren();
+  for(const t of results.slice(start,end)){
+    const article=node('article'),row=node('div',undefined,'row'),info=node('div');
+    info.append(node('b',t.name),node('small',[files[t.file],t.suite,t.id].join(' · ')));
+    row.append(node('span',t.status,'badge '+t.status),info,node('span',t.time===null?'—':t.time.toFixed(3)+' s','time'));
+    article.append(row);
+    if(t.message){
+      const details=node('details');
+      details.open=t.status==='FAIL';
+      details.append(node('summary','Message'),node('pre',t.message));
+      article.append(details);
+    }
+    el('list').append(article);
+  }
+  el('notice').hidden=results.length>0;
+  el('notice').textContent=tests.length?'No matching tests. Try another filter.':'No tests in these files.';
+  el('range').textContent=(end?start+1:0)+'–'+end+' of '+results.length;
+  el('prev').disabled=!page;
+  el('next').disabled=end===results.length;
+}
+function filter(){
+  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',String(b.dataset.status===status));
+  const q=el('query').value.trim().toLowerCase(),file=el('file').value;
+  results=tests.filter(t=>(status==='ALL'||t.status===status)&&(file===''||t.file===Number(file))&&
+    (!q||[t.name,t.suite,t.message,t.id,files[t.file]].some(s=>s.toLowerCase().includes(q))));
+  if(el('order').value==='fail')results.sort((a,b)=>(b.status==='FAIL')-(a.status==='FAIL'));
+  if(el('order').value==='time')results.sort((a,b)=>(b.time??-1)-(a.time??-1));
+  page=0;render();
+}
+el('query').oninput=el('file').onchange=el('order').onchange=filter;
+el('prev').onclick=()=>{page--;render()};
+el('next').onclick=()=>{page++;render()};
+filter();
+</script></body></html>

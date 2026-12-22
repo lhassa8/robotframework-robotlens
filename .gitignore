@@ -1,0 +1,20 @@
+/target/
+/dist/
+/node_modules/
+.venv/
+__pycache__/
+.hypothesis/
+.pytest_cache/
+.env
+.env.*
+.DS_Store
+# Keep signed products, notarization records and signing material local.
+*.pkg
+*.p12
+*.pfx
+*.p8
+*.key
+*.mobileprovision
+notary-result.json
+notary-log.json
+notarization-log.json

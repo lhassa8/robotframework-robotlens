@@ -1,0 +1,29 @@
+</script><script>
+'use strict';
+const el=id=>document.getElementById(id);
+const data=JSON.parse(el('data').textContent);
+function node(tag,text,cls){
+  const n=document.createElement(tag);
+  if(text!==undefined)n.textContent=text;
+  if(cls)n.className=cls;
+  return n;
+}
+for(const [name,value] of [['Tests',data.tests],['Failed',data.failed],['Prior runs',data.prior_runs],['Self time',(data.measured_us/1e6).toFixed(2)+' s'],['Calls omitted',data.omitted]]){
+  const box=node('div');
+  box.append(node('span',name),node('b',value));
+  el('stats').append(box);
+}
+for(const w of data.warnings)el('warnings').append(node('p',w,'caution'));
+for(const kind of new Set(data.findings.map(f=>f.kind)))el('category').append(node('option',kind));
+function render(){
+  const target=el('cards'),q=el('find').value.toLowerCase().trim(),kind=el('category').value;
+  target.replaceChildren();
+  for(const f of data.findings){
+    if(kind&&kind!==f.kind)continue;
+    const box=finding(f);
+    if(box.textContent.toLowerCase().includes(q))target.append(box);
+  }
+  el('count').textContent=(data.findings.length?target.children.length+' of '+data.findings.length+' findings':'No prioritized findings. Check the original logs.')+(data.hidden?' · '+data.hidden+' additional findings omitted':'');
+}
+el('find').oninput=el('category').onchange=render;
+render();

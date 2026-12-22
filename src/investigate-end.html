@@ -1,0 +1,646 @@
+</script>
+<script>
+'use strict';
+const el = (id) => document.getElementById(id);
+function node(tag, text, cls) {
+  const n = document.createElement(tag);
+  if (text !== undefined) n.textContent = text;
+  if (cls) n.className = cls;
+  return n;
+}
+function button(label, action) {
+  const b = node('button', label);
+  b.onclick = action;
+  return b;
+}
+const [info, ...rows] = el('records')
+  .textContent.trim()
+  .split('\n')
+  .map((line) => JSON.parse(line));
+const groups = new Map(),
+  cases = [];
+for (const item of rows) {
+  if (item.type === 'group') groups.set(item.id, { ...item, items: [] });
+  else {
+    const c = item.case;
+    cases.push(c);
+    if (item.group !== null) groups.get(item.group).items.push(c);
+  }
+}
+const compared = info.baseline !== null;
+const focus = el('focus');
+if (info.fail) {
+  const first = groups.get(1);
+  const phase = first.trace.map((t) => t.phase.toLowerCase()).join(' and ');
+  focus.append(
+    node('b', 'Start with group 1'),
+    node(
+      'span',
+      first.size +
+        ' of ' +
+        info.fail +
+        ' failed ' +
+        (info.fail === 1 ? 'test' : 'tests') +
+        ' (' +
+        Math.round((100 * first.size) / info.fail) +
+        '%)' +
+        (phase ? ' · ' + phase : '') +
+        '. ' +
+        (first.attention ? first.attention + ' new or changed in this group. ' : '') +
+        'Verify the original messages before assuming a shared cause.',
+    ),
+  );
+} else {
+  focus.append(
+    node('b', info.pass ? 'No failures recorded' : 'Check test execution'),
+    node(
+      'span',
+      compared
+        ? 'Review skips, removals and recoveries below.'
+        : 'Confirm the expected tests actually ran.',
+    ),
+  );
+}
+const labels = {
+  observed: 'Failed',
+  regression: 'Pass → Fail',
+  changed_failure: 'Failure changed',
+  unchanged: 'Still failing',
+  added: 'Added',
+  removed: 'Removed',
+  now_skipped: 'Now skipped',
+  now_failing: 'Skip → Fail',
+  recovered: 'Recovered',
+  now_passing: 'Skip → Pass',
+};
+const attention = (c) =>
+  c.after?.status === 'FAIL' && !['unchanged', 'observed'].includes(c.change);
+const other = (c) => c.after?.status !== 'FAIL';
+const tabs = [
+  ['groups', 'Failure groups', groups.size],
+  ['failed', 'Failed tests', info.fail],
+];
+if (compared)
+  tabs.push(
+    ['attention', 'New or changed', cases.filter(attention).length],
+    ['other', 'Other changes', cases.filter(other).length],
+  );
+el('title').textContent = info.fail
+  ? info.fail +
+    ' failed ' +
+    (info.fail === 1 ? 'test' : 'tests') +
+    ' in ' +
+    groups.size +
+    ' ' +
+    (groups.size === 1 ? 'group' : 'groups')
+  : info.pass
+    ? 'No failed tests'
+    : 'No executed tests';
+el('files').textContent = compared ? info.baseline + '  →  ' + info.file : info.file;
+el('hint').textContent =
+  'Groups match ' +
+  (info.exact ? 'exact messages' : 'messages with selected request IDs masked') +
+  ' and failing keyword paths. Similar symptoms can have different causes. Check original Robot logs. Keep this file private.';
+for (const [k, label, color] of [
+  ['pass', 'passed', '#008573'],
+  ['fail', 'failed', '#d13759'],
+  ['skip', 'skipped', '#cb8318'],
+]) {
+  const part = node('i');
+  part.style.width = (info[k] / (info.total || 1)) * 100 + '%';
+  part.style.backgroundColor = color;
+  el('bar').append(part);
+  el('stats').append(node('span', info[k] + ' ' + label));
+}
+el('kind').add(new Option('All outcomes', ''));
+
+el('kind').hidden = !compared;
+el('sort').options[0].textContent = compared ? 'Investigation priority' : 'Default order';
+let mode = groups.size ? 'groups' : compared ? 'other' : 'groups',
+  page = 0,
+  results = [];
+for (const [key, label, total] of tabs) {
+  const b = button(label, () => {
+    mode = key;
+    el('kind').value = '';
+    el('query').value = '';
+    el('sort').value = 'priority';
+    filter();
+  });
+  b.dataset.key = key;
+  b.append(node('b', total));
+  el('tabs').append(b);
+}
+function pager(foot, count, index, limit, go) {
+  const first = index * limit;
+  const prev = button('Previous', () => go(index - 1)),
+    next = button('Next', () => go(index + 1));
+  prev.disabled = index === 0;
+  next.disabled = first + limit >= count;
+  foot.replaceChildren(
+    node(
+      'span',
+      count ? first + 1 + '–' + Math.min(first + limit, count) + ' of ' + count : '0 results',
+    ),
+    prev,
+    next,
+  );
+}
+function trace(where, paths) {
+  if (!paths.length) where.append(node('p', 'No failing keyword path recorded.', 'muted'));
+  for (const path of paths) {
+    const chain = node('div', undefined, 'path');
+    where.append(node('span', path.phase, 'label'), chain);
+    path.keywords.forEach((k, i) => {
+      if (i) chain.append(node('span', '→'));
+      chain.append(node('bdi', k || 'Unnamed keyword'));
+    });
+  }
+}
+function detail(c, open) {
+  const d = node('details'),
+    s = node('summary', c.name);
+  d.open = open;
+  s.append(node('small', c.suite.join(' / ') + ' · ' + labels[c.change]));
+  d.append(s);
+  for (const [label, v] of [
+    ['Current', c.after],
+    ['Before', c.before],
+  ]) {
+    if (!v) {
+      if (compared) d.append(node('div', label + ' · Absent from this run', 'head muted'));
+      continue;
+    }
+    const a = node('div', undefined, 'entry');
+    a.append(node('span', label + ' · ' + v.status + ' · ' + v.id, 'label'));
+    if (v.message) a.append(node('pre', v.message));
+    if (v.status === 'FAIL') trace(a, v.trace);
+    d.append(a);
+  }
+  return d;
+}
+function show(index) {
+  const pane = el('evidence'),
+    g = results[index];
+  pane.replaceChildren();
+  for (const b of el('list').children)
+    b.setAttribute('aria-pressed', String(Number(b.dataset.index) === index));
+  if (!g) {
+    pane.append(
+      node(
+        'article',
+        cases.length
+          ? 'Try another search or select a different outcome.'
+          : 'No failure or comparison evidence to inspect.',
+      ),
+    );
+    return;
+  }
+  const head = node('div', undefined, 'head');
+  pane.append(head);
+  if (mode !== 'groups') {
+    head.append(node('h2', 'Test evidence'));
+    investigationNote(head, g.items, 1);
+    pane.append(detail(g.items[0], true));
+    return;
+  }
+  head.append(
+    node('small', 'GROUP ' + g.id + '   /   ' + g.items.length + ' MATCHING OF ' + g.size),
+    node('h2', 'Shared evidence'),
+    node('pre', g.pattern || 'No failure message'),
+  );
+  trace(head, g.trace);
+  investigationNote(head, g.items, g.size);
+  const section = node('article');
+  section.append(
+    node('h3', 'Affected tests'),
+    node('small', 'Open a test for the original message and previous result.'),
+  );
+  const items = node('div'),
+    foot = node('footer');
+  pane.append(section, items, foot);
+  function showCases(n) {
+    items.replaceChildren(
+      ...g.items.slice(n * 6, n * 6 + 6).map((c) => detail(c, g.items.length === 1)),
+    );
+    pager(foot, g.items.length, n, 6, showCases);
+  }
+  showCases(0);
+}
+function render() {
+  const list = el('list');
+  list.replaceChildren();
+  el('note').textContent = results.length
+    ? results.length +
+      ' ' +
+      (mode === 'groups'
+        ? results.length === 1
+          ? 'group'
+          : 'groups'
+        : results.length === 1
+          ? 'test'
+          : 'tests') +
+      ' · Select a row to inspect the evidence.'
+    : 'No matching results.';
+  for (let j = page * 7; j < Math.min(results.length, page * 7 + 7); j++) {
+    const g = results[j],
+      c = g.items[0],
+      group = mode === 'groups';
+    const b = button('', () => {
+      show(j);
+      if (window.innerWidth <= 820) el('evidence').scrollIntoView();
+    });
+    b.className = 'item';
+    b.dataset.index = j;
+    const line = node('div', undefined, 'line');
+    line.append(
+      node(
+        'span',
+        group ? '#' + g.id + ' · ' + g.items.length + ' affected' : labels[c.change],
+        'chip ' + (group || !other(c) ? 'fail' : c.after?.status === 'PASS' ? 'pass' : ''),
+      ),
+    );
+    if (group && g.changed) line.append(node('span', g.changed + ' new or changed', 'chip warn'));
+    b.append(
+      line,
+      node('strong', group ? g.pattern || 'No failure message' : c.name),
+      node(
+        'small',
+        group
+          ? g.trace.map((p) => p.keywords.join(' → ')).join(' · ') || 'No recorded keyword'
+          : c.suite.join(' / '),
+      ),
+    );
+    if (group) {
+      const track = node('div', undefined, 'track'),
+        bar = node('i');
+      bar.style.width = (100 * g.items.length) / info.fail + '%';
+      track.append(bar);
+      b.append(track);
+    }
+    list.append(b);
+  }
+  pager(el('pages'), results.length, page, 7, (n) => {
+    page = n;
+    render();
+  });
+  show(page * 7);
+}
+function filter() {
+  const q = el('query').value.trim().toLowerCase(),
+    kind = el('kind').value;
+  const options = new Set(
+    cases
+      .filter((c) =>
+        mode === 'other' ? other(c) : mode === 'attention' ? attention(c) : !other(c),
+      )
+      .map((c) => c.change),
+  );
+  el('kind').replaceChildren(new Option('All outcomes', ''));
+  for (const key of options) el('kind').add(new Option(labels[key], key));
+  el('kind').value = kind;
+  const match = (c) =>
+    (!kind || c.change === kind) &&
+    (!q ||
+      [c.name, ...c.suite, c.before, c.after].some((v) =>
+        typeof v === 'string'
+          ? v.toLowerCase().includes(q)
+          : v &&
+            [v.message, v.id, ...v.trace.flatMap((t) => t.keywords)].some((s) =>
+              s.toLowerCase().includes(q),
+            ),
+      ));
+  el('focus').hidden =
+    (mode !== 'groups' && info.fail > 0) || !!q || !!kind || el('sort').value !== 'priority';
+  el('heading').textContent =
+    mode === 'groups' ? 'Investigation queue' : tabs.find((t) => t[0] === mode)[1];
+  for (const b of el('tabs').children)
+    b.setAttribute('aria-pressed', String(b.dataset.key === mode));
+  results = [];
+  if (mode === 'groups') {
+    for (const g of groups.values()) {
+      const items = g.items.filter(match);
+      if (items.length)
+        results.push({ ...g, items, changed: items.filter(attention).length, title: g.pattern });
+    }
+  } else {
+    const include = mode === 'attention' ? attention : mode === 'other' ? other : (c) => !other(c);
+    for (const c of cases) if (include(c) && match(c)) results.push({ items: [c], title: c.name });
+  }
+  el('sort').options[1].disabled = mode !== 'groups';
+  if (mode !== 'groups' && el('sort').value === 'size') el('sort').value = 'priority';
+  const sort = el('sort').value;
+  if (sort === 'size') results.sort((a, b) => b.items.length - a.items.length);
+  if (sort === 'name') results.sort((a, b) => a.title.localeCompare(b.title));
+  page = 0;
+  render();
+}
+el('query').oninput = el('kind').onchange = el('sort').onchange = filter;
+function note(where, lines, message) {
+  const box = node('details', undefined, 'note');
+  const body = node('div', undefined, 'inside');
+  box.append(node('summary', 'Prepare an investigation note'), body);
+  const preview = node('textarea');
+  preview.rows = 8;
+  preview.setAttribute('aria-label', 'Edit investigation note');
+  preview.value = lines.join('\n');
+  const status = node('small', '', 'muted');
+  status.setAttribute('role', 'status');
+  preview.oninput = () => { status.textContent = ''; };
+  const copy = button('Copy note', async () => {
+    const text = preview.value;
+    copy.disabled = true;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (preview.value !== text) {
+        status.textContent = 'The note changed. Review it and copy again.';
+        return;
+      }
+      status.textContent = 'Copy requested. Verify the paste in a private draft before sharing.';
+    } catch {
+      preview.focus();
+      preview.select();
+      status.textContent = 'Text selected. Press Ctrl+C or ⌘C to copy.';
+    } finally {
+      copy.disabled = false;
+    }
+  });
+  body.append(
+    node(
+      'small',
+      'Remove sensitive details. For manual copy, select the text and press Ctrl+C or ⌘C. Check the paste in a private draft for older clipboard text before sharing.',
+      'muted',
+    ),
+    preview,
+  );
+  if (message) {
+    const include = button('Add original message', () => {
+      preview.value += '\nOriginal message\n' + message;
+      include.disabled = true;
+      status.textContent = 'Check the message for sensitive data.';
+    });
+    body.append(include);
+  }
+  body.append(copy, status);
+  where.append(box);
+}
+function investigationNote(where, items, total) {
+  const c = items[0];
+  const names = items
+    .slice(0, 3)
+    .map((v) => v.suite.concat(v.name).join(' / ') + ' — ' + labels[v.change]);
+  const paths = c.after?.trace || [];
+  const steps = paths.map((p) => p.phase + ' · ' + p.keywords.join(' → '));
+  const action = paths.some((p) => p.phase === 'Suite setup')
+    ? 'Check suite setup before investigating individual test bodies.'
+    : paths.some((p) => p.phase === 'Suite teardown')
+      ? 'Check cleanup and the individual outcomes before teardown.'
+      : c.change === 'changed_failure'
+        ? 'Compare the previous and current failure evidence. Both executions failed.'
+        : 'Confirm the failure in Robot logs before assigning a cause.';
+  note(
+    where,
+    [
+      'RobotLens · ' + (c.after?.status || 'Removed') + ' · ' + c.name,
+      items.length + ' selected of ' + total + ' in this finding',
+      ...steps,
+      ...names,
+      action,
+    ],
+    c.after?.message,
+  );
+}
+const timing = JSON.parse(el('timing-data').textContent);
+const measured = timing.keywords.filter((k) => k.current);
+const timingCompared = timing.before_us !== null;
+const duration = (us) =>
+  us === undefined || us === null
+    ? '—'
+    : Math.abs(us) >= 1e6
+      ? (us / 1e6).toFixed(2) + ' s'
+      : Math.abs(us) >= 1000
+        ? (us / 1000).toFixed(2) + ' ms'
+        : Math.round(us) + ' µs';
+const signed = (us) => (us === null ? '—' : (us > 0 ? '+' : '') + duration(us));
+const mean = (m) => m.self_us / m.calls;
+const pct = (n) => (timing.total_us ? ((100 * n) / timing.total_us).toFixed(1) + '%' : '—');
+const diff = timing.total_us - timing.before_us;
+const rank = el('ordering');
+rank.options[1].disabled = !timingCompared;
+for (const [label, value] of [
+  ['Keyword self time', duration(timing.total_us)],
+  [
+    timingCompared ? 'Change in measured time' : 'Measured calls',
+    timingCompared ? signed(diff) : measured.reduce((n, k) => n + k.current.calls, 0).toLocaleString(),
+  ],
+  ['BuiltIn.Sleep', duration(measured.find((k) => k.name === 'BuiltIn.Sleep')?.current.self_us ?? 0)],
+  ['Calls omitted', timing.omitted],
+]) {
+  const div = node('div');
+  div.append(node('small', label), node('strong', value));
+  el('headline').append(div);
+}
+const largest = measured[0];
+const increased = measured.filter((k) => k.delta_us > 0).sort((a, b) => b.delta_us - a.delta_us)[0];
+const partial = timing.omitted || timing.before_omitted;
+el('tip').textContent = !largest
+  ? 'No measurable keyword calls. Use an original Robot output with keyword timings.'
+  : (partial ? 'Partial timings. Check omitted calls before comparing. ' : '') +
+    (increased
+      ? increased.name +
+        ' added ' +
+        duration(increased.delta_us) +
+        ' across ' +
+        increased.current.calls +
+        ' measured calls. Compare calls and average time below.'
+      : largest.name +
+        ' used ' +
+        duration(largest.current.self_us) +
+        ' across ' +
+        largest.current.calls +
+        ' measured calls.');
+el('timing-hint').textContent =
+  'Self time is the recorded keyword duration minus its direct child keywords. Totals can overlap across workers and differ from wall time. Missing or inconsistent timings are omitted.' +
+  (timingCompared ? ' Baseline omitted calls: ' + timing.before_omitted + '.' : '');
+function explain(k) {
+  const a = k.current,
+    b = k.before;
+  if (!a)
+    return 'Only measured in the baseline. Check for renamed keywords or changes in test selection.';
+  if (k.name === 'BuiltIn.Sleep')
+    return 'Inspect this fixed delay. If it waits for a condition, try a bounded condition-based wait. Confirm reliability before shortening it.';
+  if (!b && timingCompared)
+    return 'Only measured in this run. Check whether test selection or keyword names changed.';
+  if (!b)
+    return a.calls === 1
+      ? 'Inspect this call in the original Robot log.'
+      : 'Check whether repeated setup or work inside a loop accounts for these calls.';
+  if (k.delta_us <= 0)
+    return 'No increase in total measured self time. Check individual slow calls if the average rose.';
+  const volume = (a.calls - b.calls) * mean(b);
+  const rate = (mean(a) - mean(b)) * a.calls;
+  return (
+    (Math.abs(volume - rate) < 0.5
+      ? 'Call count and average time contributed equally to the increase.'
+      : volume > rate
+      ? 'More calls account for the larger part of the increase. Check loops, retries and changes in test selection.'
+      : 'Higher average time accounts for the larger part of the increase. Compare the slowest examples in the Robot logs.') +
+    ' At the previous average, the call count change accounts for ' +
+    signed(volume) +
+    '. The change in average accounts for ' +
+    signed(rate) +
+    '.'
+  );
+}
+function showKeyword(k, selected) {
+  const pane = el('numbers');
+  pane.replaceChildren();
+  for (const btn of el('ranked').children)
+    btn.setAttribute('aria-pressed', String(btn === selected));
+  if (!k) {
+    pane.append(node('p', 'No matching measured keywords.'));
+    return;
+  }
+  const a = k.current,
+    b = k.before;
+  pane.append(
+    node('h2', k.name || 'Unnamed keyword'),
+    node('span', a ? pct(a.self_us) + ' of measured time' : 'Baseline only', 'chip'),
+  );
+  const table = node('table');
+  for (const [label, metric] of [
+    ['Metric', null],
+    ['Self time', (m) => duration(m.self_us)],
+    ['Calls', (m) => m.calls],
+    ['Average', (m) => duration(mean(m))],
+    ['Slowest call', (m) => duration(m.max_us)],
+  ]) {
+    const tr = node('tr');
+    tr.append(node('th', label));
+    for (const [title, m] of timingCompared
+      ? [
+          ['Before', b],
+          ['Current', a],
+        ]
+      : [['Current', a]]) {
+      tr.append(metric ? node('td', m ? metric(m) : '—') : node('th', title));
+    }
+    table.append(tr);
+  }
+  pane.append(table);
+  for (const [label, m] of [
+    ['Slowest example', a],
+    ['Previous slowest example', b],
+  ]) {
+    if (m) pane.append(node('span', label, 'label'), node('bdi', m.example));
+  }
+  pane.append(node('p', explain(k), 'advice'));
+  note(pane, [
+    'RobotLens · ' + k.name,
+    ...[
+      ['Current', a],
+      ['Before', b],
+    ]
+      .filter((pair) => pair[1])
+      .map(
+        ([l, m]) =>
+          l +
+          ' · ' +
+          duration(m.self_us) +
+          ' across ' +
+          m.calls +
+          ' calls, average ' +
+          duration(mean(m)) +
+          '. Slowest in ' +
+          m.example +
+          '.',
+      ),
+    explain(k),
+    ...(partial ? ['Partial timing data.'] : []),
+  ]);
+}
+function speedPage(index = 0) {
+  const lookup = el('lookup').value.trim().toLowerCase();
+  const rows = timing.keywords.filter((k) =>
+    [k.name, k.current?.example, k.before?.example].some((s) => s?.toLowerCase().includes(lookup)),
+  );
+  const weight = (k) =>
+    rank.value === 'delta'
+      ? (k.delta_us ?? -Infinity)
+      : !k.current
+        ? -Infinity
+        : rank.value === 'calls'
+          ? k.current.calls
+          : rank.value === 'mean'
+            ? mean(k.current)
+            : rank.value === 'max'
+              ? k.current.max_us
+              : k.current.self_us;
+  rows.sort((a, b) => weight(b) - weight(a));
+  const list = el('ranked');
+  list.replaceChildren();
+  for (const k of rows.slice(index * 7, index * 7 + 7)) {
+    const a = k.current;
+    const b = button('', () => {
+      showKeyword(k, b);
+      if (innerWidth <= 820) el('numbers').scrollIntoView();
+    });
+    b.className = 'item';
+    const label = node('div'),
+      amount = node('div', undefined, 'amount');
+    label.append(
+      node('strong', k.name || 'Unnamed keyword'),
+      node('small', a ? a.calls + ' calls · ' + duration(mean(a)) + ' avg' : 'Only in baseline'),
+    );
+    amount.append(node('strong', duration(a?.self_us)));
+    if (timingCompared)
+      amount.append(
+        node(
+          'small',
+          k.delta_us === null ? (a ? 'Current only' : 'Baseline only') : signed(k.delta_us),
+          k.delta_us > 0 ? 'chip warn' : 'muted',
+        ),
+      );
+    const track = node('div', undefined, 'track'),
+      bar = node('i');
+    bar.style.width =
+      (a && largest.current.self_us ? (100 * a.self_us) / largest.current.self_us : 0) + '%';
+    track.append(bar);
+    b.append(label, amount, track);
+    list.append(b);
+  }
+  pager(el('timing-pages'), rows.length, index, 7, speedPage);
+  showKeyword(rows[index * 7], list.firstChild);
+}
+function view(speed) {
+  el('triage').hidden = speed;
+  el('speed').hidden = !speed;
+  el('investigate').setAttribute('aria-pressed', String(!speed));
+  el('timings').setAttribute('aria-pressed', String(speed));
+}
+el('investigate').onclick = () => view(false);
+el('timings').onclick = () => view(true);
+el('lookup').oninput = rank.onchange = () => speedPage();
+if (increased) rank.value = 'delta';
+speedPage();
+view(!info.fail && measured.length > 0 && !cases.length);
+
+filter();
+const recommendations = timing.advice;
+if (recommendations && (recommendations.findings.length || recommendations.warnings.length)) {
+  const panel = el('advisor');
+  panel.hidden = false;
+  if (!compared && timingCompared) {
+    panel.open = true;
+    el('files').textContent += ' · Timing comparison only. Duplicate test names.';
+  }
+  panel.append(node('summary', 'Review findings · ' + recommendations.findings.length));
+  if (recommendations.findings.length > 1 && recommendations.failed) {
+    panel.append(node('p', 'Findings can cover the same tests. Use the run total of ' +
+      recommendations.failed + (recommendations.failed === 1 ? ' failed test' : ' failed tests') +
+      ' instead of adding finding counts.'));
+  }
+  for (const w of recommendations.warnings) panel.append(node('p', w));
+  for (const f of recommendations.findings) panel.append(finding(f));
+  if (recommendations.hidden) panel.append(node('small', recommendations.hidden + ' more omitted'));
+}

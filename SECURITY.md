@@ -1,6 +1,6 @@
 # Reporting a security concern
 
-Keep suspected vulnerabilities private. Contact the maintainer through a verified private contact channel. If GitHub offers **Report a vulnerability** under the repository’s Security tab, you may use that private form. If neither route is available, request a private contact without disclosing the issue. Do not open a public issue or attach a real report.
+Use GitHub’s [private vulnerability report form](https://github.com/lhassa8/robotframework-robotlens/security/advisories/new) to contact the maintainer. Keep suspected vulnerabilities private. Do not open a public issue or attach a real report.
 
 Include the RobotLens version, operating system, affected command, expected behavior, observed impact and a minimal synthetic example. Omit secrets, network addresses, real test names, personal paths, credentials and signing records. A maintainer can request additional information privately. Only the current evaluation candidate is under active review. There is no security support guarantee for previous builds.
 

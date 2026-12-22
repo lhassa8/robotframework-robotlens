@@ -16,15 +16,24 @@ The silent walkthrough follows a one-second wait that ran 110 times and a setup 
 
 ## Try it
 
-**Beta · Python 3.9+ · Linux x86-64 with glibc 2.34+ and libgcc, Apple Silicon and Windows x64.** Start in the source folder with recent pip. The wheel includes the engine. The demo needs no compiler or Robot Framework installation. The Mac engine is signed and notarized. The Windows executable is unsigned. Respect OS warnings.
+**Beta · Python 3.9+ · Linux x86-64 with glibc 2.34+ and libgcc, Apple Silicon and Windows x64.** Start in a fresh, writable folder with recent pip. The wheel includes the engine. The demo needs no compiler or Robot Framework installation. The Mac engine is signed and notarized. The Windows executable is unsigned. Respect OS warnings.
 
-[Try the verified beta on TestPyPI](https://test.pypi.org/project/robotframework-robotlens/1.0.0rc6.post3/). Run these commands from the folder containing [beta-requirements.txt](beta-requirements.txt). The file pins the exact version and all three wheel hashes. Use only the test index for this step. The [offline guide](INSTALL.md#offline-kit) covers a separate wheel kit.
+[RobotLens on PyPI](https://pypi.org/project/robotframework-robotlens/1.0.0rc6.post3/) · [Hash-verified installation](INSTALL.md#install-with-pip) · [Offline kit](INSTALL.md#offline-kit)
+
+If you already have a Robot Framework virtual environment, activate it and run:
+
+```sh
+python -m pip install --pre robotframework-robotlens
+robotlens demo
+```
+
+To try this exact beta in a separate environment, follow the steps for your platform.
 
 **Linux x86-64 and Apple Silicon**
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip --isolated install --index-url https://test.pypi.org/simple/ --only-binary=:all: --no-deps --require-hashes -r beta-requirements.txt
+.venv/bin/python -m pip install robotframework-robotlens==1.0.0rc6.post3
 .venv/bin/robotlens --companion-version
 .venv/bin/robotlens --version
 .venv/bin/robotlens demo
@@ -32,11 +41,11 @@ python3 -m venv .venv
 
 **Windows PowerShell**
 
-New to Python or missing the launcher? Follow the [Windows guide](INSTALL.md#install-with-pip) first. It includes the absolute interpreter path alternative. Use the shortcut below only after verifying the kit and confirming that `py -3 -V` works.
+New to Python or missing the launcher? Follow the [Windows guide](INSTALL.md#install-with-pip) first. It includes the absolute interpreter path alternative. Use the shortcut below after confirming that `py -3 -V` works.
 
 ```powershell
 py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip --isolated install --index-url https://test.pypi.org/simple/ --only-binary=:all: --no-deps --require-hashes -r beta-requirements.txt
+.\.venv\Scripts\python.exe -m pip install robotframework-robotlens==1.0.0rc6.post3
 .\.venv\Scripts\robotlens.exe --companion-version
 .\.venv\Scripts\robotlens.exe --version
 .\.venv\Scripts\robotlens.exe demo

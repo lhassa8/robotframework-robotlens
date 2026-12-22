@@ -2,7 +2,14 @@
 
 ## Install with pip
 
-Use a fresh virtual environment. Use the [TestPyPI quickstart](README.md#try-it) in a source checkout. This beta is available on the test index. Install Robot Framework separately from your usual trusted source if you need the listener. The quickstart checks all downloaded wheel bytes against the release hashes. Use the same Python as Robot Framework for the listener.
+Follow the [quickstart](README.md#try-it) to install from [PyPI](https://pypi.org/project/robotframework-robotlens/1.0.0rc6.post3/) with no source checkout. For the listener, install RobotLens into the same Python environment as Robot Framework.
+
+To verify the exact beta wheel before installation, use a fresh virtual environment and the reviewed [beta-requirements.txt](beta-requirements.txt) from this release. From the directory containing that file, run the following with your environment’s Python.
+
+```sh
+python -m pip install --only-binary=:all: --no-deps --require-hashes -r beta-requirements.txt
+python -m pip check
+```
 
 If pip reports no matching distribution, check publication status, Python architecture, platform and pip version. Intel Macs, Windows ARM64, Alpine Linux and 32-bit Python lack wheels for this beta. The [source build](DEVELOPMENT.md) provides the native CLI only.
 

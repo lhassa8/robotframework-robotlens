@@ -4,15 +4,17 @@
 <h1 align="center">RobotLens</h1>
 <p align="center"><strong>Find the first keyword worth investigating in a Robot Framework run.</strong></p>
 
-**187 tests failed. Do you have 187 bugs?** In our [sample checkout suite](examples/investigation.html), 143 failures show the same HTTP 503 from the authentication service. Start with the shared `Create session` keyword. Another 21 tests failed in both builds, but the error changed from a declined card to an incorrect price. Those failures deserve a fresh look even though their status stayed red.
+<p align="center"><a href="https://pypi.org/project/robotframework-robotlens/">Install the beta from PyPI</a> · <a href="docs/walkthrough.mp4">Watch the 30-second demo</a> · <a href="LICENSE">MIT license</a></p>
+
+**187 tests failed. Where do you start?** In our [synthetic checkout suite](examples/investigation.html), 143 failures show the same HTTP 503 from the authentication service. Start with the shared `Create session` keyword. Another 21 tests failed in both builds, but the error changed from a declined card to an incorrect price. Those failures deserve a fresh look even though their status stayed red.
 
 **RobotLens reads the `output.xml` files Robot Framework already produces.** It groups failures by message and keyword path, compares runs and shows where your suite spends time. Use it to decide which test, keyword or shared fixture to inspect first in Robot’s `log.html`. You can work locally on a finished run without rerunning tests, adding a listener or setting up a server.
 
 <p align="center"><a href="#try-it">Quickstart</a> · <a href="docs/GUIDE.md">User guide</a> · <a href="docs/AUTOMATION.md">CI and agents</a> · <a href="CONTRACT.md">JSON contract</a> · <a href="DEVELOPMENT.md">Development</a></p>
 
-[Watch the 30-second walkthrough](docs/walkthrough.mp4) · [Explore the offline dashboard](examples/investigation.html) · [Read the field cases](docs/FIELD.md)
+[Download the silent walkthrough (MP4)](https://raw.githubusercontent.com/lhassa8/robotframework-robotlens/main/docs/walkthrough.mp4) · [Explore the offline dashboard](examples/investigation.html) · [Read the field cases](docs/FIELD.md)
 
-The silent walkthrough follows a one-second wait that ran 110 times and a setup failure that affected 55 tests. Download the examples to play or explore them locally.
+The video follows the checkout example from 187 failures to five groups. The smaller `robotlens demo` below lets you practice on one deliberate failure. Download the HTML example to explore all five groups locally.
 
 ## Try it
 

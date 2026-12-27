@@ -9,7 +9,7 @@ from zipfile import ZipFile, ZipInfo
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-VERSION = '1.0.0rc6.post3'
+VERSION = '1.0.0rc7'
 NAME = 'robotframework-robotlens'
 STEM = NAME.replace('-', '_') + '-' + VERSION
 INFO = STEM + '.dist-info'
@@ -30,6 +30,7 @@ def build(platform, binary, folder):
     tag = 'py3-none-' + platform
     engine = 'RobotLens/engine' + ('.exe' if platform == 'win_amd64' else '')
     files = {
+        **{'RobotLens/' + name: (HERE / name).read_bytes() for name in ('swarm.py','swarm_read.py','swarm.html','review.py','evidence.py')},
         engine: payload,
         'RobotLens/__init__.py': (HERE / 'companion.py').read_bytes(),
         'RobotLens/__main__.py': b'from . import main\nraise SystemExit(main())\n',
@@ -51,6 +52,7 @@ Classifier: Development Status :: 4 - Beta
 Classifier: Programming Language :: Rust
 Classifier: Programming Language :: Python :: 3
 Classifier: Framework :: Robot Framework
+Project-URL: Source, https://github.com/lhassa8/robotframework-robotlens
 Description-Content-Type: text/markdown
 
 # RobotLens
@@ -60,10 +62,10 @@ When many Robot Framework tests fail at once, start with the keyword they have i
 Run `robotlens demo` to generate a synthetic example locally. For your own results, run the installed command from a trusted directory.
 
 ```sh
-robotlens analyze --strict output.xml --html -o review.html
+robotlens review output.xml --html -o review.html
 ```
 
-Open review.html in a browser. Choose a fresh output name on the next run. To compare two complete runs, use `robotlens compare before.xml after.xml`.
+Open review.html in a browser. Choose a fresh output name on the next run. To compare two complete runs, use `robotlens review after.xml --baseline before.xml --html -o changes.html`. Repeat --baseline to compare wait history. For one completed RFSwarm scenario use `robotlens swarm DIR --html -o swarm.html`.
 
 Analysis works offline. No Robot installation is required to read an existing report. For automatic reporting, install in the same environment as Robot Framework and run `python -m robot --listener RobotLens tests/` in a trusted project.
 

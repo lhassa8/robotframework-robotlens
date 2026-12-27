@@ -1,4 +1,4 @@
-# RobotLens beta · From download to first dashboard
+# RobotLens Beta 2 candidate · From download to first dashboard
 
 Use a trusted copy of the complete wheel kit and obtain the **SHA-256 of SHA256SUMS.txt** separately from your release instructions. If you lack that digest, stop. Keep operating system protections on. Stop on a security warning, a failed command or a checksum mismatch. Use a fresh, short, private directory outside cloud sync.
 
@@ -74,9 +74,9 @@ python3 -I -m venv .venv
 
 ## Check the result
 
-Open robotlens-demo.html and expand the failed test. Look for BuiltIn.Fail. Use `--companion-version` and `--version` in place of demo to check for 1.0.0rc6.post3 and 1.0.0-rc.6.
+Open robotlens-demo.html and expand the failed test. Look for BuiltIn.Fail. Use `--companion-version` and `--version` in place of demo to check for 1.0.0rc7 and 1.0.0-rc.6.
 
-Replace `demo` with `analyze --strict output.xml --html -o review.html` to investigate a completed run. Use a new destination. Robot Framework remains authoritative. Keep reports private. A forced stop can leave confidential staging files. Check the folder only after all writers have exited.
+Replace `demo` with `review output.xml --html -o review.html` to investigate a completed run. Use a new destination. Robot Framework remains authoritative. Keep reports private. A forced stop can leave confidential staging files. Check the folder only after all writers have exited.
 
 For the optional Robot listener on Windows, use a short writable `--outputdir`. Robot itself can fail to write XML, log or report files in deep folders. Check each expected file and stderr even after exit 0. If XML exists but the dashboard was skipped, try explicit analysis in a short private folder. Keep Windows path policy unchanged.
 

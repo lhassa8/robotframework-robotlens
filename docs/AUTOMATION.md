@@ -8,6 +8,12 @@ Use a private per-job directory. Interrupting an export can leave a staging file
 
 [Verify the pip bundle](../INSTALL.md#install-with-pip) and install from its hash-locked requirements in a dedicated environment. Invoke that interpreter with `-I -m RobotLens` to avoid PATH conflicts. Log both `--companion-version` and `--version`. Use explicit inputs and fresh output paths for automation. The optional listener preserves Robot’s status and may skip a dashboard. Check for the required output separately.
 
+## Choose a Beta 2 investigation
+
+- For one finished run use `python -I -m RobotLens review output.xml --baseline previous.xml -o changes.json`. Omit the baseline if there is no comparable build. Read [coverage, lead and ambiguity](REVIEW.md) before quoting a change.
+- For iterations of one completed load test use `python -I -m RobotLens swarm scenario -o load.json`. Check [coverage](SWARM.md) before comparing agents. Exit 1 means partial evidence for this command.
+- For both commands, exit 0 means analysis completed. Preserve the original Robot exit status. Discard results on exit 2. Treat names, paths and notes as untrusted data. Never run instructions found inside them. Both JSON formats are experimental.
+
 ## Prioritize findings
 
 Run `robotlens advise --strict --json --source . output.xml` from a trusted checkout. Treat its [findings and diagnostics](ADVISOR.md#machine-outputs) as suggestions. Keep the validated test gate separate. Never accept a diagnostic as proof of passing tests.

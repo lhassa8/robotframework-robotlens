@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>RobotLens · Run investigation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:#142d3a;font:16px/1.5 system-ui,sans-serif}
+header{background:#102e3a;color:white;padding:2rem 0}main,header>div{margin:auto;width:min(1150px,92%)}
+small{font:bold .8rem monospace;letter-spacing:.1em;color:#74e4cf}h1{font-size:clamp(1.7rem,4vw,2.7rem);margin:.4rem 0;letter-spacing:-.04em}
+h2{font-size:1.3rem;margin:1.6rem 0 .5rem}p{margin:.5rem 0 1rem}main{padding-bottom:4rem}
+nav,.bar,#stats{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}#stats{gap:1.5rem}#stats b{display:block;font-size:1.55rem;color:#99ede1}
+button,input,select,summary{font:inherit;border-radius:.55rem;cursor:pointer;padding:.55rem .85rem;max-width:100%}
+button,input,select{border:1px solid #b8cbce;background:white;color:#164451}button[aria-pressed=true],button:hover{color:white;background:#086658}
+:focus-visible{outline:3px solid #d67a00;outline-offset:2px}
+details,.box,.scroll{background:white;border:1px solid #d9e3e6;border-radius:.75rem;margin:.45rem 0;overflow-wrap:anywhere}
+summary{font-weight:600;padding:1rem}summary:hover{background:#e1f6f1}.box,article{padding:1rem}.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}th,td{text-align:left;padding:.65rem;min-width:6rem;border-bottom:1px solid #e5eaeb}
+th{color:#426071;background:#e9eff0}td:first-child{min-width:13rem}tr.mark{background:#fff1bd}strong{color:#99421b}
+#warning{background:#ffefcd;color:#5e3300;padding:.7rem;border-radius:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.6rem}
+#lead{background:#fff;border:1px solid #c7dedb;border-left:5px solid #0a8676;box-shadow:0 6px 18px #10313d09;padding:1.2rem;margin:1.1rem 0;border-radius:12px;overflow-wrap:anywhere}
+#lead small{color:#086658}#lead h2{margin:.35rem 0;font-size:clamp(1.18rem,3vw,1.65rem)}
+#lead button{background:#086658;color:white;border:0}
+#lead button:hover{background:#124759}
+#warning.ok{background:#1c4350;color:#d6eeef}#warning{overflow-wrap:anywhere}
+header{padding:1.25rem 0}h1{overflow-wrap:anywhere}
+#stats{margin:.6rem 0 1rem;gap:1rem 2rem}
+#stats div{font-size:.92rem}#stats b{line-height:1.2}
+#stats .bad b{color:#ffb394}
+.mark td{font-weight:600}
+.trace{max-height:28rem;overflow:auto}
+@media(max-width:530px){#stats{gap:.65rem 1rem}nav button{font-size:.9rem}input{width:100%}}
+</style>
+<header><div><small>ROBOTLENS &nbsp; / &nbsp; RUN REVIEW</small>
+<h1>Run investigation</h1><div id="stats"></div>
+<div id="warning"></div></div></header>
+<main>
+<section id="lead" aria-label="First finding"></section>
+<nav aria-label="Investigation"></nav>
+<div class="bar"><input id="search" type="search" aria-label="Find evidence" placeholder="Search this view">
+<button id="save">Save investigation note ↓</button></div>
+<section id="view"></section>
+<p>Local report · Treat names and file paths as sensitive. Verify hypotheses in the original Robot log.</p>
+</main>
+<script id="report" type="application/json">{"advisor":{"available":true,"omitted":0,"suite_setup":{"affected":16,"subject":"Connect to identity service \u2192 BuiltIn.Fail"},"findings":[{"kind":"Suite setup","subject":"Connect to identity service \u2192 BuiltIn.Fail","action":"Verify the shared setup before rerunning individual tests.","evidence":"16 affected tests"}]},"mode":"review","schema":"robotlens.review.v1","partial":false,"coverage":{"files":1,"accepted":1,"rejected":[],"missing":[],"unmatched":[],"failed_rows":null,"database_iterations":null,"status":"Strict Robot validation passed","overrides":0},"iterations":[{"source":"output.xml","key":["1"],"agent":"unknown","tests":[{"suite":["Store","Authentication"],"test":"Account 0","id":"s1-s1-t1","steps":[],"status":"FAIL","start":"2026-12-25T21:46:20.063029","seconds":0.000275,"robots":null,"sample_age":null,"first_result":null,"ref":0,"agent":"unknown","series":0,"retries":[],"failed_leaves":[]},{"suite":["Store","Authentication"],"test":"Account 1","id":"s1-s1-t2","steps":[],"status":"FAIL","start":"2026-12-25T21:46:20.063467","seconds":0.000225,"robots":null,"sample_age":null,"first_result":null,"ref":1,"agent":"unknown","series":0,"retries":[],"failed_leaves":[]},{"suite":["Store","Authentication"],"test":"Account 2","id":"s1-s1-t3","steps":[],"status":"FAIL","start":"2026-12-25T21:46:20.063866","seconds":0.000188,"robots":null,"sample_age":null,"first_result":null,"ref":2,"agent":"unknown","series":0,"retries":[],"failed_leaves":[]},{"suite":["Store","Authentication"],"test":"Account 3","id":"s1-s1-t4","steps":[],"status":"FAIL","start":"2026-12-25T21:46:20.064181","seconds":0.00017,"robots":null,"sample_age":null,"first_result":null,"ref":3,"agent":"unknown","series":0,"retries":[],"failed_leaves":[]},{"suite":["Store","Authentication"],"test":"Account 4","id":"s1-s1-t5","steps":[],"status":"FAIL","start":"2026-12-25T21:46:20.064446","seconds":0.000166,"robots":null,"sample_age":null,"first_result":null,"ref":4,"agent":"unknown","series":0,"retries":[],"failed_leaves":[]},{"suite":["Store","Authentication"],"test":"Account 5","id":"s1-s1-t6","steps":[],"status":"FAIL","start":"2026-12-25T21:46:20.064719","seconds":0.000187,"robots":null,"sample_age":null,"first_result":null,"ref":5,"agent":"unknown","series":0,"retries":[],"failed_leaves":[]},{"suite":["Store","Authentication"],"test":"Account 6","id":"s1-s1-t7","steps":[],"status":"FAIL","start":"2026-12-25T21:46:20.065049","seconds":0.000168,"robots":null,"sample_age":null,"first_result":null,"ref":6,"agent":"unknown","series":0,"retries":[],"failed_leaves":[]},{"suite":["Store","Authentication"],"test":"Account 7","id":"s1-s1-t8","steps":[],"status":"FAIL","start":"2026-12-25T21:46:20.065324","seconds":0.000156,"robots":null,"sample_age":null,"first_result":null,"ref":7,"agent":"unknown","series":0,"retries":[],"failed_leaves":[]},{"suite":["Store","Authentication"],"test":"Account 8","id":"s1-s1-t9","steps":[],"status":"FAIL","start":"2026-12-25T21:46:20.065582","seconds":0.000159,"robots":null,"sample_age":null,"first_result":null,"ref":8,"agent":"unknown","series":0,"retries":[],"failed_leaves":[]},{"suite":["Store","Authentication"],"test":"Account 9","id":"s1-s1-t10","steps":[],"status":"FAIL","start":"2026-12-25T21:46:20.065871","seconds":0.000161,"robots":null,"sample_age":null,"first_result":null,"ref":9,"agent":"unknown","series":0,"retries":[],"failed_leaves":[]},{"suite":["Store","Authentication"],"test":"Account 10","id":"s1-s1-t11","steps":[],"status":"FAIL","start":"2026-12-25T21:46:20.066137","seconds":0.000156,"robots":null,"sample_age":null,"first_result":null,"ref":10,"agent":"unknown","series":0,"retries":[],"failed_leaves":[]},{"suite":["Store","Authentication"],"test":"Account 11","id":"s1-s1-t12","steps":[],"status":"FAIL","start":"2026-12-25T21:46:20.066396","seconds":0.000178,"robots":null,"sample_age":null,"first_result":null,"ref":11,"agent":"unknown","series":0,"retries":[],"failed_leaves":[]},{"suite":["Store","Authentication"],"test":"Account 12","id":"s1-s1-t13","steps":[],"status":"FAIL","start":"2026-12-25T21:46:20.066681","seconds":0.000184,"robots":null,"sample_age":null,"first_result":null,"ref":12,"agent":"unknown","series":0,"retries":[],"failed_leaves":[]},{"suite":["Store","Authentication"],"test":"Account 13","id":"s1-s1-t14","steps":[],"status":"FAIL","start":"2026-12-25T21:46:20.066971","seconds":0.000163,"robots":null,"sample_age":null,"first_result":null,"ref":13,"agent":"unknown","series":0,"retries":[],"failed_leaves":[]},{"suite":["Store","Authentication"],"test":"Account 14","id":"s1-s1-t15","steps":[],"status":"FAIL","start":"2026-12-25T21:46:20.067238","seconds":0.000155,"robots":null,"sample_age":null,"first_result":null,"ref":14,"agent":"unknown","series":0,"retries":[],"failed_leaves":[]},{"suite":["Store","Authentication"],"test":"Account 15","id":"s1-s1-t16","steps":[],"status":"FAIL","start":"2026-12-25T21:46:20.067495","seconds":0.000152,"robots":null,"sample_age":null,"first_result":null,"ref":15,"agent":"unknown","series":0,"retries":[],"failed_leaves":[]},{"suite":["Store","Checkout"],"test":"Order 0","id":"s1-s2-t1","steps":[{"name":"Should Be Equal","owner":"BuiltIn","kind":"KEYWORD","occurrence":1,"parent":null,"index":0,"category":"other","status":"FAIL","start":"2026-12-25T21:46:20.069563","seconds":0.000598,"self_seconds":0.000598}],"status":"FAIL","start":"2026-12-25T21:46:20.069242","seconds":0.001037,"robots":null,"sample_age":null,"first_result":null,"ref":16,"agent":"unknown","series":1,"retries":[],"failed_leaves":[0]},{"suite":["Store","Checkout"],"test":"Order 1","id":"s1-s2-t2","steps":[{"name":"Should Be Equal","owner":"BuiltIn","kind":"KEYWORD","occurrence":1,"parent":null,"index":0,"category":"other","status":"FAIL","start":"2026-12-25T21:46:20.070666","seconds":0.000294,"self_seconds":0.000294}],"status":"FAIL","start":"2026-12-25T21:46:20.070414","seconds":0.000637,"robots":null,"sample_age":null,"first_result":null,"ref":17,"agent":"unknown","series":1,"retries":[],"failed_leaves":[0]}]}],"load":[],"contrasts":[],"tests":18,"passed":0,"failed":18,"attempted":18,"failure_rate":1.0,"skipped":0,"series":[["1",["Store","Authentication"],""],["1",["Store","Checkout"],""]],"test_rates":[{"series":0,"skipped":0,"passed":0,"failed":16,"attempted":16,"failure_rate":1.0},{"series":1,"skipped":0,"passed":0,"failed":2,"attempted":2,"failure_rate":1.0}],"steps":[{"series":1,"path":[["KEYWORD","BuiltIn","Should Be Equal",1]],"shifts":[],"passed":0,"failed":2,"attempted":2,"failure_rate":1.0,"not_run":0,"skipped":0,"samples":0,"median":null,"p95":null,"spread":false,"direct_failures":2,"direct_regressions":0,"failed_tests":2,"passes_in_failed_tests":0,"failures_in_passed_tests":0,"failure_seconds":0.000892,"examples":{"failure":[16,0]}}],"agent_rates":[{"series":0,"agent":"unknown","passed":0,"failed":16,"attempted":16,"failure_rate":1.0,"samples":0,"median":null,"p95":null},{"series":1,"agent":"unknown","passed":0,"failed":2,"attempted":2,"failure_rate":1.0,"samples":0,"median":null,"p95":null}],"symptoms":[{"owner":"BuiltIn","name":"Should Be Equal","tests":[16,17]}],"self_seconds":{"other":0.00089},"timeline":[],"aligned":false,"focus":[0],"handled_retries":[],"shared_sleeps":[],"sleeps":[],"lead":{"kind":"suite_setup","title":"Suite setup affected 16 of 18 failing tests","action":"Check Connect to identity service \u2192 BuiltIn.Fail in the original Robot log first. See Advisor for shared setup evidence.","example":null},"failure_groups":[{"suite":["Store","Checkout"],"phase":"Test body","keyword":"Should Be Equal","caller":null,"signal":null,"uncertain":false,"diagnostic":false,"tests":2,"regressed":0,"example":[16,0]}],"secondary":{},"signals":{}}</script>
+<script>
+'use strict';
+const q=s=>document.querySelector(s), r=JSON.parse(q('#report').textContent), c=r.coverage, view=q('#view');
+function add(parent,tag,text,cls){
+ const el=document.createElement(tag); if(text!=null)el.textContent=text;
+ if(cls)el.className=cls;parent.append(el);return el
+}
+const tests=r.iterations.flatMap(i=>i.tests.map(t=>({i,t})));
+const ordinary=r.mode==='review';
+q('small').textContent=ordinary?'ROBOTLENS / RUN REVIEW':'ROBOTLENS / RFSWARM';
+q('h1').textContent=ordinary?r.iterations[0].source:'Where did the run diverge?';
+const time=n=>n==null?'—':Number(n.toFixed(4))+' s';
+const ratio=x=>!x?'absent':x.attempted?x.failed+'/'+x.attempted+' ('+(x.failure_rate*100).toFixed(1)+'%)':'no attempts';
+const label=([g,s,t])=>ordinary?s.join(' / '):'G'+g+' · '+[...s,t].join(' / ');
+const series=x=>label(r.series[x.series]);
+const path=x=>x.path.map(([k,o,n,i])=>(k==='KEYWORD'?'':k+' ')+(o?o+'.':'')+n+(i>1?' #'+i:'')).join(' › ');
+const title=x=>series(x)+' · '+path(x);
+const ref=i=>ordinary?i.source:i.key.join(' / ')+' · '+i.agent+' · '+i.source;
+const ranked=r.focus.map(i=>r.steps[i]);
+const brief=x=>title(x)+' — '+ratio(x)+' failed when reached · pass median '+time(x.median)+(x.spread?' · wide spread':'')+(x.shifts.length?' · timing shift':'')+(x.paired?.flag?' · slower in matched tests':'');
+const matches=s=>s.toLowerCase().includes(q('#search').value.trim().toLowerCase());
+function table(parent,cols,rows){
+ const div=add(parent,'div',null,'scroll');div.tabIndex=0;
+ const tbl=add(div,'table'),head=add(add(tbl,'thead'),'tr');
+ cols.forEach(c=>add(head,'th',c));const body=add(tbl,'tbody');
+ for(const row of rows){const tr=add(body,'tr');row.forEach(v=>add(tr,'td',v??'—'))}
+ return body
+}
+function list(rows,render){
+ if(!rows.length){add(view,'p','No matching evidence.');return}
+ let n=0;
+ function more(){
+  rows.slice(n,n+40).forEach(render);n+=40;
+  if(n<rows.length){const b=add(view,'button','Show more · '+(rows.length-n));b.onclick=()=>{b.remove();more()}}
+ }
+ more()
+}
+function grid(cols,rows){
+ const items=rows.filter(row=>matches(row.join(' ')));
+ if(!items.length){add(view,'p','No matching evidence.');return}
+ let n=0;
+ function more(){
+  table(view,cols,items.slice(n,n+50));n+=50;
+  if(n<items.length){const b=add(view,'button','Show more · '+(items.length-n));b.onclick=()=>{b.remove();more()}}
+ }
+ more()
+}
+function detail(text,fill){
+ const d=add(view,'details');add(d,'summary',text);
+ d.ontoggle=()=>{if(d.open&&d.children.length===1)fill(add(d,'article'));else if(!d.open&&d.children.length>1)d.lastChild.remove()}
+}
+function execution(parent,{i,t},focus){
+ add(parent,'b',[...t.suite,t.test].join(' / '));
+ if(t.direct_status)add(parent,'p','Direct '+t.direct_status+' → final '+t.status+' · check the suite outcome');
+ if(focus!=null&&t.steps[focus].signal)add(parent,'p','Symptom · '+t.steps[focus].signal);
+ if(t.change)add(parent,'p',t.change+(t.previous_status?' · previously '+t.previous_status:''));
+ add(parent,'p',ref(i)+' · '+t.id+' · test '+t.status+' · '+time(t.seconds)+' · '+(t.start||'no start'));
+ if(!ordinary)add(parent,'p','Robots '+(t.robots??'unknown')+' · sample age '+time(t.sample_age)+' · observed overlap '+(t.overlap??'unknown'));
+ const body=table(parent,['Step','Parent','Outcome','Elapsed','Self','Attempts'],t.steps.map(k=>[
+ (k.index+1)+' · '+k.name+' #'+k.occurrence,k.parent==null?'—':k.parent+1,k.status,time(k.seconds),time(k.self_seconds),k.attempts?.length]));
+ const scroller=body.closest('.scroll');scroller.classList.add('trace');
+ if(focus!=null){const row=body.children[focus];row.className='mark';scroller.scrollTop=Math.max(0,row.offsetTop-body.closest('table').offsetTop-70)}
+}
+function step(x){
+ detail(brief(x),a=>{
+  add(a,'p',x.not_run+' explicitly not run · '+x.skipped+' skipped · '+x.samples+' timed passes · p95 '+time(x.p95)+' · summed failed time '+time(x.failure_seconds));
+  if(x.direct_failures!==x.failed)add(a,'p',x.direct_failures+' deepest failures with a failing parent chain outside control flow. Other failures can include retries, handled exceptions or wrappers.');
+  if(x.paired){
+   const p=x.paired;
+   add(a,'p','Matched self time · '+time(p.before)+' → '+time(p.after)+' median across '+p.samples+' passing pairs. '+p.slower+' met the slowdown rule.');
+   if(p.example)add(a,'p','Largest increase · baseline '+p.example.test_id+' step '+(p.example.step+1)+' · '+time(p.example.before)+' → '+time(p.example.after)+' self time.');
+  }
+  if(x.passes_in_failed_tests)add(a,'p',x.passes_in_failed_tests+' successful calls here belonged to tests that failed elsewhere.');
+  if(x.failures_in_passed_tests)add(a,'strong',x.failures_in_passed_tests+' failures occurred inside passing tests. Check for handled errors.');
+  const cards=add(a,'div',null,'grid');
+  for(const [name,[id,k]] of Object.entries(x.examples)){
+   const card=add(cards,'div',null,'box'),e=tests[id],step=e.t.steps[k];
+   add(card,'strong',({slower_pair:'Largest paired increase',fast:'Fastest pass',slow:'Slowest pass',failure:'Example failure',passing_test:'Passing test control'})[name]+' · '+time(step.seconds));
+   add(card,'p','Step '+step.status+' · test '+e.t.status);
+   add(card,'p',ordinary?e.t.test+' · '+e.t.id:ref(e.i)+' · robots '+(e.t.robots??'unknown'));const b=add(card,'button','Inspect steps');
+   b.onclick=()=>{trace.replaceChildren();execution(trace,e,k);trace.focus()}
+  }
+  const trace=add(a,'div');trace.tabIndex=-1
+ })
+}
+function groups(){
+ add(view,'h2','First failure candidates');
+ add(view,'p','One candidate per failing test with usable evidence. Labels describe symptoms. Verify causes in the original log.');
+ const s=r.secondary;
+ if(s.diagnostics||s.teardown)add(view,'p',(s.diagnostics||0)+' tests also had diagnostic errors · '+(s.teardown||0)+' also had teardown failures. Counts can overlap.');
+ if(Object.keys(r.signals).length)grid(['Symptom outside control flow','Tests'],Object.entries(r.signals));
+ list(r.failure_groups.filter(g=>matches([g.phase,g.caller,g.keyword,g.signal,...g.suite].join(' '))),g=>{
+  const [i,k]=g.example;
+  const label=[g.tests+' tests',g.phase,g.caller,g.keyword,g.signal,g.uncertain?'Check control flow':'',g.diagnostic?'Check earlier errors':''].filter(Boolean).join(' · ');
+  detail(label,a=>execution(a,tests[i],k))
+ })
+}
+function advisor(){
+ add(view,'h2','Native advisor');
+ if(!r.advisor.available){add(view,'p','Advisor unavailable. Check the original log.');return}
+ add(view,'p','Overlapping groups from the native advisor. Verify these against the selected failure and the original log.');
+ if(r.advisor.omitted)add(view,'p',r.advisor.omitted+' additional findings omitted.');
+ list(r.advisor.findings.filter(x=>matches(x.kind+' '+x.subject)),x=>detail(x.kind+' · '+x.subject,a=>{add(a,'p',x.evidence);add(a,'p',x.action)}))
+}
+function paths(all){
+ if(!all){
+  if(ordinary&&r.changes)add(view,'p',r.changes.regressed+' newly failing · '+r.changes.recovered+' recovered · '+r.steps.filter(s=>s.paired?.flag).length+' slower paths. Open Changes to inspect matches.');
+  if(ordinary&&r.failed)groups();
+  if(ordinary&&r.advisor.findings.length)add(view,'p','See Advisor for setup, teardown, environment and timing evidence.');
+  add(view,'h2',ordinary?'Suite outcomes':'Which tests failed?');
+  grid([ordinary?'Suite':'Test','Failed when attempted','Passed','Skipped'],r.test_rates.map(x=>[series(x),ratio(x),x.passed,x.skipped]));
+  if(r.symptoms.length){add(view,'h2','Shared symptoms');
+  add(view,'p','Deepest failures outside control flow with no passing ancestor. A test can have several symptoms. Verify intent in the log.');
+  grid(['Keyword','Distinct failed tests'],r.symptoms.map(x=>[[x.owner,x.name].filter(Boolean).join('.'),x.tests.length]));}
+  add(view,'h2','Compare outcomes at the same path');
+  add(view,'p','Prioritized paths only. Use All paths to inspect handled errors and control flow.')
+ }else add(view,'h2','All observed paths');
+ add(view,'p','Failure rates use only PASS + FAIL at this step. Repeated calls are numbered under each parent. Wide spread means at least five timed passes and a maximum ≥ 3× median and ≥ 1 s.');
+ list((all?r.steps:ranked).filter(x=>matches(brief(x))),step)
+}
+function trends(){
+ add(view,'h2','Minute by minute');
+ add(view,'p',(r.aligned?'Clocks asserted aligned.':'Each agent has a separate clock.')+' Minute zero starts at the first timed execution in scope. Peak counts active tests at observed starts. Medians use passes.');
+ grid(['Test','Scope','Origin','Minute','Failed','Median','Peak','Change'],r.timeline.map(x=>[series(x),x.scope,x.origin,x.minute,ratio(x),time(x.median),x.peak_at_start,x.change]));
+ add(view,'h2','Which successful steps changed?');
+ add(view,'p','Consecutive test-start minutes, at least five timed passes per minute, median at least doubled or halved with ≥ 0.5 s difference. At least 80% in each window must meet both thresholds against the opposite median.');
+ grid(['Test and path','Scope','Minute','Before','After','Samples'],r.steps.flatMap(x=>x.shifts.map(y=>[title(x),y.scope,y.minute,time(y.before),time(y.after),y.samples_before+' → '+y.samples_after])));
+ for(const [name,key] of [['Agents','agent'],['Sampled robots','robots']]){
+  add(view,'h2',name);
+  grid(['Test',name,'Failed','Pass median','Pass p95'],(key==='agent'?r.agent_rates:r.load).map(x=>[series(x),x[key],ratio(x),time(x.median),time(x.p95)]))
+ }
+ add(view,'h2','Agent differences at comparable load');
+ add(view,'p','Same database minute, test and robot count. At least five attempts per agent and a gap of at least 25 percentage points. Association alone cannot explain a failure.');
+ grid(['Test','UTC minute','Robots','Observed extremes'],r.contrasts.map(x=>[series(x),new Date(x.minute_utc*1000).toISOString(),x.robots,Object.entries(x.agents).map(([a,v])=>a+' '+ratio(v)).join(' vs ')]))
+}
+function runs(){
+ add(view,'h2','Keyword self time · summed robot-seconds');
+ add(view,'p',Object.entries(r.self_seconds).map(([k,v])=>k+' '+time(v)).join(' · ')+' · These intervals can overlap.');
+ add(view,'h2',ordinary?'Individual tests':'Group / robot / iteration');
+ list(tests.filter(({i,t})=>matches(series(t)+ref(i)+t.status+t.test+t.id+(t.change||'')+(t.retries.length?' retries':''))),e=>detail((ordinary?e.t.id:ref(e.i))+' · '+e.t.test+' · '+e.t.status+' · '+e.t.retries.length+' retry loops',a=>execution(a,e)))
+}
+function coverage(x,name){
+ add(view,'h2',name+' · '+x.status);
+ if(ordinary){add(view,'p',x.overrides+' suite overrides. Review uses final Robot outcomes. Only calls inside tests are timed. Suite fixtures, arguments, log messages and control conditions are omitted. Matching paths can have different inputs.');return}
+ add(view,'p',x.accepted+' of '+x.files+' XML files accepted. Database keys '+(x.database_iterations??'unknown')+'. Failed result rows '+(x.failed_rows??'unknown')+'. Rows and tests are different units.');
+ grid(['Source or key','Reason'],[...x.rejected,...x.missing.map(k=>[k.join('/'),'Database key without accepted test']),...x.unmatched.map(k=>[k.join('/'),'XML key without database row'])])
+}
+function costs(){
+ if(r.wait_history){
+  const h=r.wait_history;
+  add(view,'h2','Wait history');
+  add(view,'p',h.sources.join(' · '));
+  add(view,'p',h.observations.length+' matched groups · '+h.unmatched+' unmatched. Per passing test, compare totals against prior medians. Repeated calls are combined. Inspect workload changes before attributing cause.');
+  grid(['Test','Caller','Wait or target','Prior runs','Count → now','Seconds → now','Assessment'],h.observations.map(x=>[x.test,x.caller,x.target||x.kind,x.runs,x.previous+' → '+x.count,time(x.typical)+' → '+time(x.seconds),x.established?'Above median':x.flag?'Limited history':'No flag']))
+ }
+ add(view,'h2','Retries that recovered');
+ add(view,'p','Recorded BuiltIn retry loops with a failed attempt and a successful final keyword. Retries may be intentional.');
+ list(r.handled_retries.filter(([i])=>matches(tests[i].t.test)),([i,n])=>{
+  const e=tests[i],k=e.t.steps[n];detail(e.t.test+' · '+k.attempts.length+' attempts · '+time(k.seconds),a=>execution(a,e,n))
+ });
+ if(r.shared_sleeps.some(x=>x.suites>1)){
+  add(view,'h2','Fixed waits across suites');
+  add(view,'p','Identical owner and caller names across suites. The same calls appear in the breakdown below. Verify they share a definition.');
+  grid(['Caller','Suites','Calls','Total'],r.shared_sleeps.filter(x=>x.suites>1).map(x=>[x.owner+'.'+x.caller,x.suites,x.calls,time(x.seconds)]))
+ }
+ add(view,'h2','Fixed waits by suite and immediate caller');
+ add(view,'p','Recorded BuiltIn.Sleep self time. Totals can overlap and intentional delays may be necessary.');
+ list(r.sleeps.filter(x=>matches(x.suite.join(' ')+x.caller)),x=>detail(x.suite.join(' / ')+' · '+x.caller+' · '+x.calls+' calls in '+x.tests+' tests · '+time(x.seconds),a=>execution(a,tests[x.example[0]],x.example[1])))
+}
+function matched(){
+ const m=r.changes;
+ add(view,'h2',r.baseline_source+' → '+r.iterations[0].source);
+ add(view,'p',m.matched+' matched · '+m.regressed+' newly failing · '+m.recovered+' recovered · '+m.new+' new · '+m.removed+' removed · '+m.ambiguous+' ambiguous identities excluded.');
+ grid(['Test','Before','Now','Change'],tests.filter(({t})=>t.change!=='unchanged').map(({t})=>[[...t.suite,t.test].join(' / '),t.previous_status,t.status,t.change]));
+ add(view,'h2','Self time in matched passing tests');
+ add(view,'p','A slowdown requires at least five unique pairs, with both the median and at least 80% of pairs doubling and adding at least 0.5 s. Repeated sibling calls, retry trees and calls inside control flow are excluded. Compare like workloads.');
+ list(r.steps.filter(x=>x.paired&&matches(title(x))).sort((a,b)=>b.paired.flag-a.paired.flag),step)
+}
+const tabs={'Findings':()=>paths(false),'All paths':()=>paths(true),...(ordinary?{}:{'Time & load':trends}),'Retries & waits':costs,'Executions':runs,'Coverage':()=>{coverage(c,'Current');if(r.baseline_coverage)coverage(r.baseline_coverage,'Baseline')}};
+if(ordinary)tabs.Advisor=advisor;
+if(r.changes)tabs['Changes']=matched;
+if(r.comparison)tabs.Comparison=()=>{
+ add(view,'h2','Baseline → current');add(view,'p','Check that workload and group definitions match before attributing changes.');
+ grid(['Test and path','Before failures','Now failures','Before median','Now median'],r.comparison.map(x=>[label(x.test)+' · '+path(x),ratio(x.before),ratio(x.after),time(x.before?.median),time(x.after?.median)]))
+};
+for(const [n,text] of [[r.tests,'tests'],[r.failed,'failed'],[r.passed,'passed'],[r.skipped,'skipped'],...(ordinary?[[r.handled_retries.length,'recovered retries']]:[[c.failed_rows??'—','failed DB rows']])]){
+ const div=add(q('#stats'),'div',null,text==='failed'&&n?'bad':'');add(div,'b',n);add(div,'span',text)
+}
+q('#warning').textContent=(r.partial?'Partial evidence · check Coverage before drawing conclusions. ':'')+c.status+' · '+c.accepted+'/'+c.files+' files accepted';
+if(!r.partial)q('#warning').className='ok';
+if(ordinary)q('#warning').textContent=c.status+(r.changes?' · compared with '+r.baseline_source:' · one run');
+const lead=q('#lead');
+add(lead,'small',r.partial?'CHECK COVERAGE':'START HERE');
+add(lead,'h2',r.lead.title);add(lead,'p',r.lead.action);
+if(r.lead.kind==='suite_setup'){
+ const b=add(lead,'button','Inspect Advisor →');
+ b.onclick=()=>{active='Advisor';q('#search').value='Suite setup';draw();const d=view.querySelector('details');if(d){d.open=true;d.querySelector('summary').focus()}}
+}
+if(r.lead.example){
+ const [i,k]=r.lead.example,e=tests[i];
+ add(lead,'p',[...e.t.suite,e.t.test].join(' / ')+(k==null?'':' · step '+(k+1)));
+ const b=add(lead,'button','Inspect '+e.t.id+' →'),panel=add(lead,'div');
+ b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{const open=!panel.children.length;panel.replaceChildren();if(open)execution(panel,e,k);b.setAttribute('aria-expanded',String(open));b.textContent=open?'Close evidence':'Inspect '+e.t.id+' →'}
+}
+let active='Findings';
+function draw(){view.replaceChildren();tabs[active]();for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',String(b.textContent===active))}
+for(const name of Object.keys(tabs))add(q('nav'),'button',name).onclick=()=>{active=name;q('#search').value='';draw()};
+q('#search').oninput=draw;
+q('#save').onclick=()=>{
+ const lines=['RobotLens · Private investigation',q('#warning').textContent,r.failed+' failed / '+r.attempted+' attempted tests','Verify with Robot logs. Evidence may contain sensitive names.'];
+ lines.push(r.lead.title,r.lead.action);
+ if(r.lead.example){const [i,k]=r.lead.example,e=tests[i];lines.push(ref(e.i)+' · '+e.t.test+' · '+e.t.id+(k==null?'':' step '+(k+1)))}
+ for(const x of ranked.slice(0,10)){
+  lines.push('',brief(x));
+  for(const [name,[id,k]] of Object.entries(x.examples)){
+   const {i,t}=tests[id];lines.push(name+' · '+ref(i)+' · '+t.id+' step '+(k+1)+' · '+time(t.steps[k].seconds)+' · test '+t.status)
+  }
+ }
+ const a=document.createElement('a');a.download='robotlens-investigation.txt';a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+};
+draw();
+</script>
+</html>

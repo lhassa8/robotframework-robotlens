@@ -1,0 +1,12 @@
+[Scenario]
+uploadmode = imm
+scriptcount = 1
+graphlist =
+
+[1]
+robots = 2
+delay = 0
+rampup = 12
+run = 35
+test = Checkout
+script = trial.robot

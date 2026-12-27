@@ -12,6 +12,8 @@ _ENGINE = _HERE / ('engine.exe' if os.name == 'nt' else 'engine')
 _HINT = """RobotLens companion
   robotlens           Analyze output.xml here or in results/ or reports/
   robotlens demo      Generate a dashboard from a synthetic example
+  robotlens review [output.xml] --html -o review.html   Investigate tests and slow steps
+  robotlens swarm DIR  Investigate an RFSwarm scenario (beta)
   robotlens --companion-version   Show the pip package version
   robotlens --help    Show all native commands
   robot --listener RobotLens tests/    Analyze a finished Robot run
@@ -155,6 +157,12 @@ def _display_path(path, stream):
 def main():
     args = sys.argv[1:]
     try:
+        if args[:1] == ['review']:
+            from .review import main as review_main
+            return review_main(args[1:])
+        if args[:1] == ['swarm']:
+            from .swarm import main as swarm_main
+            return swarm_main(args[1:])
         if args == ['--companion-version']:
             from importlib.metadata import version
             print('robotframework-robotlens', version('robotframework-robotlens'))

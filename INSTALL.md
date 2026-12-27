@@ -2,34 +2,28 @@
 
 ## Install with pip
 
-Follow the [quickstart](README.md#try-it) to install from [PyPI](https://pypi.org/project/robotframework-robotlens/1.0.0rc6.post3/) with no source checkout. For the listener, install RobotLens into the same Python environment as Robot Framework.
+Follow the [quickstart](README.md#try-it) to install from [PyPI](https://pypi.org/project/robotframework-robotlens/1.0.0rc7/) with no source checkout. For the listener, install RobotLens into the same Python environment as Robot Framework.
 
-To verify the exact beta wheel before installation, use a fresh virtual environment and the reviewed [beta-requirements.txt](beta-requirements.txt) from this release. From the directory containing that file, run the following with your environment’s Python.
+To verify the exact beta wheel before installation, use a fresh virtual environment and the reviewed [beta2-requirements.txt](beta2-requirements.txt) from this release. From the directory containing that file, run the following with your environment’s Python.
 
 ```sh
-python -m pip install --only-binary=:all: --no-deps --require-hashes -r beta-requirements.txt
+python -m pip install --only-binary=:all: --no-deps --require-hashes -r beta2-requirements.txt
 python -m pip check
 ```
 
 If pip reports no matching distribution, check publication status, Python architecture, platform and pip version. Intel Macs, Windows ARM64, Alpine Linux and 32-bit Python lack wheels for this beta. The [source build](DEVELOPMENT.md) provides the native CLI only.
 
-## Offline kit
+## Windows without activation
 
-The following steps require the separate complete kit. A repository source ZIP alone does not contain the wheels.
+For a first demo, use PowerShell and a fresh folder outside your project. The Windows engine and launcher are unsigned. Keep security protections enabled and stop on any warning or failed command. You can leave your execution policy unchanged.
 
-Use a trusted copy of the complete wheel kit and obtain the **SHA-256 of SHA256SUMS.txt** separately from your release instructions. If you lack that digest, stop. Keep operating system protections on. Stop on a security warning, a failed command or a checksum mismatch. Use a fresh, short, private directory outside cloud sync.
+### Choose Python
 
-## Windows 11 x64
-
-The Windows engine is unsigned. The following steps need no compiler, script execution policy change or administrator rights for RobotLens.
-
-### 1. Select Python
-
-Open PowerShell in your home folder. Try `py -3 -V`. If you have a supported 64-bit Python 3.9 or newer, continue. Python 3.12 is a test reference, not a requirement.
+Open PowerShell in your home folder. Try `py -3 -V`. If you have a supported 64-bit Python 3.9 or newer, continue.
 
 If you need Python, use [Python's official Windows downloads](https://www.python.org/downloads/windows/). Choose a supported stable 64-bit CPython installation for x64. Use the official installer or Python install manager. Choose a per-user install, include pip and the Python launcher if offered, and note the location of the installed python.exe. Avoid the embeddable ZIP. Close the installer and **open a new PowerShell window** outside the installer folder. Retry `py -3 -V`.
 
-If the launcher works, select the interpreter in that new window.
+If the launcher works, select the interpreter in PowerShell.
 
 ```powershell
 $Python = py -3 -I -c "import sys; print(sys.executable)"
@@ -46,6 +40,50 @@ Keep that window open. Check that the result shows your Python version, AMD64 an
 ```powershell
 & $Python -I -c "import platform, struct, sys; print(sys.version.split()[0], platform.machine(), struct.calcsize('P')*8)"
 ```
+
+### Check the working folder
+
+Create a short, private, writable folder in Explorer. Replace the example below with its full path. Keep reports and investigation notes outside shared or synced folders.
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\Example\RL [trial]' -ErrorAction Stop
+Get-Location
+```
+
+**Windows PowerShell 5.1** can start in its own installation directory when the inherited path contains `[` or `]`. Use the two commands above in the same window and check the printed folder before continuing. If a demo unexpectedly fails to write, check the location before retrying. Avoid running as administrator.
+
+### Install from PyPI and open the demo
+
+Start with an empty folder. Run each line separately in the same window. The first command creates a private Python environment in `.venv`. The remaining commands use its interpreter directly, even if the shell cannot find `robotlens`.
+
+```powershell
+& $Python -I -m venv .venv
+.\.venv\Scripts\python.exe -I -m pip install robotframework-robotlens==1.0.0rc7
+.\.venv\Scripts\python.exe -I -m pip check
+.\.venv\Scripts\python.exe -I -m RobotLens demo
+```
+
+Open `robotlens-demo.html` in that folder and expand the deliberate failure. Look for `BuiltIn.Fail`. Running the demo again creates a numbered file and preserves the first one.
+
+To investigate your own completed run, replace the input path below. The dashboard goes into the current folder. Choose a new output name each time.
+
+```powershell
+.\.venv\Scripts\python.exe -I -m RobotLens review "C:\path to results\output.xml" --html -o review.html
+```
+
+## Offline kit
+
+The following steps require the separate complete kit. A repository source ZIP alone does not contain the wheels.
+
+Use a trusted copy of the complete wheel kit and obtain the **SHA-256 of SHA256SUMS.txt** separately from your release instructions. If you lack that digest, stop. Keep operating system protections on. Stop on a security warning, a failed command or a checksum mismatch. Use a fresh, short, private directory outside cloud sync.
+
+## Windows 11 x64
+
+The Windows engine is unsigned. The following steps need no compiler, script execution policy change or administrator rights for RobotLens.
+
+### 1. Select Python
+
+Use [Choose Python](#choose-python) to set and verify `$Python`. Return here before the PyPI steps and keep the same window open.
 
 ### 2. Verify the kit
 
@@ -74,7 +112,7 @@ Run each line separately. Use a folder with no existing .venv. The same commands
 .\.venv\Scripts\robotlens.exe demo
 ```
 
-If PowerShell says `py` is unavailable, use the full python.exe path in step 1. If the new environment reports `No module named pip`, run `.\.venv\Scripts\python.exe -I -m ensurepip --upgrade` and retry the offline install. If ensurepip is unavailable, repair the official Python installation with pip enabled and start in a fresh folder.
+If PowerShell says `py` is unavailable, use the full python.exe path in [Choose Python](#choose-python). If the new environment reports `No module named pip`, run `.\.venv\Scripts\python.exe -I -m ensurepip --upgrade` and retry the offline install. If ensurepip is unavailable, repair the official Python installation with pip enabled and start in a fresh folder.
 
 For an offline installation check, run `.\.venv\Scripts\python.exe -I .\acceptance.py` from the verified kit folder.
 
@@ -91,9 +129,9 @@ python3 -I -m venv .venv
 
 ## Check the result
 
-Open robotlens-demo.html and expand the failed test. Look for BuiltIn.Fail. Use `--companion-version` and `--version` in place of demo to check for 1.0.0rc6.post3 and 1.0.0-rc.6.
+Open robotlens-demo.html and expand the failed test. Look for BuiltIn.Fail. Use `--companion-version` and `--version` in place of demo to check for 1.0.0rc7 and 1.0.0-rc.6.
 
-Replace `demo` with `analyze --strict output.xml --html -o review.html` to investigate a completed run. Use a new destination. Robot Framework remains authoritative. Keep reports private. A forced stop can leave confidential staging files. Check the folder only after all writers have exited.
+Replace `demo` with `review output.xml --html -o review.html` to investigate a completed run. Use a new destination. Robot Framework remains authoritative. Keep reports private. A forced stop can leave confidential staging files. Check the folder only after all writers have exited.
 
 For the optional Robot listener, use a short writable output directory on every platform. On macOS, Unicode paths can take more bytes than their character count suggests. A folder that fits `output.xml` can still be too deep for the temporary dashboard file. The post3 warning mentions Windows, but the same advice applies on Mac.
 

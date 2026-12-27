@@ -2,13 +2,36 @@
   <img src="docs/robotlens.png" alt="RobotLens robot inspecting a check mark through a magnifying glass" width="148">
 </p>
 <h1 align="center">RobotLens</h1>
-<p align="center"><strong>Find the first keyword worth investigating in a Robot Framework run.</strong></p>
+<p align="center"><strong>Find the common failure. See what changed. Know which Robot log to open first.</strong></p>
 
 <p align="center"><a href="https://pypi.org/project/robotframework-robotlens/">Install the beta from PyPI</a> · <a href="docs/walkthrough.mp4">Watch the 30-second demo</a> · <a href="LICENSE">MIT license</a></p>
 
-**187 tests failed. Where do you start?** In our [synthetic checkout suite](examples/investigation.html), 143 failures show the same HTTP 503 from the authentication service. Start with the shared `Create session` keyword. Another 21 tests failed in both builds, but the error changed from a declined card to an incorrect price. Those failures deserve a fresh look even though their status stayed red.
+**18 tests failed. Do you really need to debug 18 tests?** In the [setup example](examples/beta2/setup.html), 16 tests could not start because their suite setup failed. Two others ran and failed an assertion. Start with the shared fixture, then check the two independent failures.
 
-**RobotLens reads the `output.xml` files Robot Framework already produces.** It groups failures by message and keyword path, compares runs and shows where your suite spends time. Use it to decide which test, keyword or shared fixture to inspect first in Robot’s `log.html`. You can work locally on a finished run without rerunning tests, adding a listener or setting up a server.
+RobotLens reads the `output.xml` you already have. Run it after a local test, a CI build or an RFSwarm load test. No listener, hosted service or rerun is needed. Robot Framework remains authoritative. Use the dashboard to choose what to inspect in Robot’s `log.html`.
+
+### Try a Beta 2 investigation
+
+Download any synthetic example and open the HTML locally. No Python or test logs needed.
+
+| Your question | Open the example | What to inspect |
+|---|---|---|
+| Did the screenshot tool really break? | [Session startup](examples/beta2/sessions.html) | The connection failed before the screenshot attempt. |
+| Which failures are new? | [Payment comparison](examples/beta2/payment.html) | Three orders started failing. Six of seven passing pairs slowed at the same step. |
+| The build is green. What got slower? | [Polling history](examples/beta2/polling.html) | Two attempts became nine. Compare previous runs before changing the timeout. |
+
+With [Beta 2 installed](#try-it), run these commands from a private results folder. Choose a new output name each time.
+
+```sh
+robotlens review output.xml --html -o today.html
+robotlens review output.xml --baseline previous.xml --html -o changes.html
+```
+
+[Review and wait history](docs/REVIEW.md) · [RFSwarm investigation](docs/SWARM.md) · [What the field tests showed](docs/RANKING.md)
+
+### See a larger example
+
+The [checkout example](examples/investigation.html) groups 187 failures into five groups, including 143 with a shared authentication error. The video shows this earlier dashboard. Use `review` for the new investigation view.
 
 <p align="center"><a href="#try-it">Quickstart</a> · <a href="docs/GUIDE.md">User guide</a> · <a href="docs/AUTOMATION.md">CI and agents</a> · <a href="CONTRACT.md">JSON contract</a> · <a href="DEVELOPMENT.md">Development</a></p>
 
@@ -18,14 +41,16 @@ The video follows the checkout example from 187 failures to five groups. The sma
 
 ## Try it
 
+For a single run, choose `review`. For several iterations from the same RFSwarm scenario, choose [`swarm`](docs/SWARM.md). The listener and demo still generate the original dashboard.
+
 **Beta · Python 3.9+ · Linux x86-64 with glibc 2.34+ and libgcc, Apple Silicon and Windows x64.** Start in a fresh, writable folder with recent pip. The wheel includes the engine. The demo needs no compiler or Robot Framework installation. The Mac engine is signed and notarized. The Windows executable is unsigned. Respect OS warnings.
 
-[RobotLens on PyPI](https://pypi.org/project/robotframework-robotlens/1.0.0rc6.post3/) · [Hash-verified installation](INSTALL.md#install-with-pip) · [Offline kit](INSTALL.md#offline-kit)
+[RobotLens on PyPI](https://pypi.org/project/robotframework-robotlens/1.0.0rc7/) · [Hash-verified installation](INSTALL.md#install-with-pip) · [Offline kit](INSTALL.md#offline-kit)
 
 If you already have a Robot Framework virtual environment, activate it and run:
 
 ```sh
-python -m pip install --pre robotframework-robotlens
+python -m pip install robotframework-robotlens==1.0.0rc7
 robotlens demo
 ```
 
@@ -35,27 +60,31 @@ To try this exact beta in a separate environment, follow the steps for your plat
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install robotframework-robotlens==1.0.0rc6.post3
+.venv/bin/python -m pip install robotframework-robotlens==1.0.0rc7
 .venv/bin/robotlens --companion-version
 .venv/bin/robotlens --version
 .venv/bin/robotlens demo
 ```
 
-**Windows PowerShell**
+**Windows PowerShell · no activation needed**
 
-New to Python or missing the launcher? Follow the [Windows guide](INSTALL.md#install-with-pip) first. It includes the absolute interpreter path alternative. Use the shortcut below after confirming that `py -3 -V` works.
+Create a short, private, writable folder and open PowerShell there. Run one line at a time and stop if a command fails. Check that `Get-Location` shows that folder and that `py -3 -V` finds Python 3.9 or later. Use x64 Python. If the folder name includes square brackets or `py` is missing, follow the [Windows setup guide](INSTALL.md#windows-without-activation).
 
 ```powershell
-py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install robotframework-robotlens==1.0.0rc6.post3
-.\.venv\Scripts\robotlens.exe --companion-version
-.\.venv\Scripts\robotlens.exe --version
-.\.venv\Scripts\robotlens.exe demo
+Get-Location
+py -3 -V
+py -3 -I -m venv .venv
+.\.venv\Scripts\python.exe -I -m pip install robotframework-robotlens==1.0.0rc7
+.\.venv\Scripts\python.exe -I -m RobotLens --companion-version
+.\.venv\Scripts\python.exe -I -m RobotLens --version
+.\.venv\Scripts\python.exe -I -m RobotLens demo
 ```
 
-Expect **robotframework-robotlens 1.0.0rc6.post3** and **robotlens 1.0.0-rc.6**. The Python package adds the demo, discovery and listener to the RC6 engine. The explicit paths avoid an older system command. [Installation and troubleshooting](INSTALL.md#install-with-pip)
+In this folder, use `.\.venv\Scripts\python.exe -I -m RobotLens` in place of `robotlens` in the examples. This keeps the demo separate from your project without changing PATH or PowerShell policy.
 
-Open **robotlens-demo.html** locally. Expand the failed test and look for **BuiltIn.Fail**. For your own results, replace `demo` with `analyze --strict "path/to/output.xml" --html -o review.html`. Choose a new destination each time.
+Expect **robotframework-robotlens 1.0.0rc7** and **robotlens 1.0.0-rc.6**. The Python package adds review, swarm, the demo, discovery and listener to the RC6 engine. The explicit paths avoid an older system command. [Installation and troubleshooting](INSTALL.md#install-with-pip)
+
+Open **robotlens-demo.html** locally. Expand the failed test and look for **BuiltIn.Fail**. For your own results, replace `demo` with `review "path/to/output.xml" --html -o review.html`. Choose a new destination each time.
 
 For automatic discovery, run the environment’s executable by absolute path without arguments from your results folder. It checks the current directory, results/ and reports/ for output.xml and writes **robotlens.html** beside it. RobotLens keeps the report local.
 

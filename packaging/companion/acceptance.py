@@ -25,7 +25,7 @@ def run(*args, expected=0):
 
 
 def check_cli():
-    package = b'robotframework-robotlens 1.0.0rc6.post3'
+    package = b'robotframework-robotlens 1.0.0rc7'
     assert run(cli, '--companion-version').stdout.strip() == package
     assert run(sys.executable, '-I', '-m', 'RobotLens', '--companion-version').stdout.strip() == package
     assert run(cli, '--version').stdout.strip() == b'robotlens 1.0.0-rc.6'

@@ -9,7 +9,7 @@ on:
         default: false
       approval:
         required: false
-        description: Type robotframework-robotlens==1.0.0rc6.post3 to publish on PyPI
+        description: Type robotframework-robotlens==1.0.0rc7 to publish on PyPI
         type: string
 permissions: {}
 concurrency: robotlens-production
@@ -19,7 +19,7 @@ jobs:
       github.repository == 'lhassa8/robotframework-robotlens' &&
       github.ref == 'refs/heads/main' && github.event.repository.private == false &&
       github.ref_protected && github.run_attempt == 1 &&
-      (!inputs.publish || inputs.approval == 'robotframework-robotlens==1.0.0rc6.post3')
+      (!inputs.publish || inputs.approval == 'robotframework-robotlens==1.0.0rc7')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -28,7 +28,7 @@ jobs:
         run: |
           set -euo pipefail
           cat > approved.txt <<'LOCK'
-          robotframework-robotlens==1.0.0rc6.post3 --hash=sha256:38fd5281f6900eb7b73999f16cd071493be9c24af5a3a6f141f88c16808b61fb --hash=sha256:722eab24c5953b11145b51be889e393439ce1dbd0c5830120680307a41f54743 --hash=sha256:e272e9abf419e94032e606dff174e80d1910c305d723172f0ea9bde6f26fa2e5
+          robotframework-robotlens==1.0.0rc7 --hash=sha256:9287b6aa7fedd44109446634bcf4d6d53073ba981885610c587adf2da10dfc21 --hash=sha256:ef97857f1ee98b5582ed2c190029b73bce0d52db50ca614a65b45a45cb708db1 --hash=sha256:e17797f769b33c3d334aa8158b36944b6a09e7e13d1b43cf83e048eb70375a7e
           LOCK
           export PIP_CONFIG_FILE=/dev/null
           mkdir wheels
@@ -58,9 +58,9 @@ jobs:
           from pathlib import Path
           import hashlib
           expected = {
-              'robotframework_robotlens-1.0.0rc6.post3-py3-none-macosx_11_0_arm64.whl': '38fd5281f6900eb7b73999f16cd071493be9c24af5a3a6f141f88c16808b61fb',
-              'robotframework_robotlens-1.0.0rc6.post3-py3-none-manylinux_2_34_x86_64.whl': '722eab24c5953b11145b51be889e393439ce1dbd0c5830120680307a41f54743',
-              'robotframework_robotlens-1.0.0rc6.post3-py3-none-win_amd64.whl': 'e272e9abf419e94032e606dff174e80d1910c305d723172f0ea9bde6f26fa2e5',
+              'robotframework_robotlens-1.0.0rc7-py3-none-macosx_11_0_arm64.whl': '9287b6aa7fedd44109446634bcf4d6d53073ba981885610c587adf2da10dfc21',
+              'robotframework_robotlens-1.0.0rc7-py3-none-manylinux_2_34_x86_64.whl': 'ef97857f1ee98b5582ed2c190029b73bce0d52db50ca614a65b45a45cb708db1',
+              'robotframework_robotlens-1.0.0rc7-py3-none-win_amd64.whl': 'e17797f769b33c3d334aa8158b36944b6a09e7e13d1b43cf83e048eb70375a7e',
           }
           paths = list(Path('dist').iterdir())
           if any(p.is_symlink() or not p.is_file() for p in paths):
@@ -71,7 +71,7 @@ jobs:
     needs: inspect
     if: >-
       inputs.publish && github.run_attempt == 1 &&
-      inputs.approval == 'robotframework-robotlens==1.0.0rc6.post3'
+      inputs.approval == 'robotframework-robotlens==1.0.0rc7'
     environment: pypi
     permissions:
       id-token: write
@@ -88,9 +88,9 @@ jobs:
           from pathlib import Path
           import hashlib
           expected = {
-              'robotframework_robotlens-1.0.0rc6.post3-py3-none-macosx_11_0_arm64.whl': '38fd5281f6900eb7b73999f16cd071493be9c24af5a3a6f141f88c16808b61fb',
-              'robotframework_robotlens-1.0.0rc6.post3-py3-none-manylinux_2_34_x86_64.whl': '722eab24c5953b11145b51be889e393439ce1dbd0c5830120680307a41f54743',
-              'robotframework_robotlens-1.0.0rc6.post3-py3-none-win_amd64.whl': 'e272e9abf419e94032e606dff174e80d1910c305d723172f0ea9bde6f26fa2e5',
+              'robotframework_robotlens-1.0.0rc7-py3-none-macosx_11_0_arm64.whl': '9287b6aa7fedd44109446634bcf4d6d53073ba981885610c587adf2da10dfc21',
+              'robotframework_robotlens-1.0.0rc7-py3-none-manylinux_2_34_x86_64.whl': 'ef97857f1ee98b5582ed2c190029b73bce0d52db50ca614a65b45a45cb708db1',
+              'robotframework_robotlens-1.0.0rc7-py3-none-win_amd64.whl': 'e17797f769b33c3d334aa8158b36944b6a09e7e13d1b43cf83e048eb70375a7e',
           }
           paths = list(Path('dist').iterdir())
           if any(p.is_symlink() or not p.is_file() for p in paths):

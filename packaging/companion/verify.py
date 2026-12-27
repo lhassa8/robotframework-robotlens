@@ -26,7 +26,7 @@ def verify(folder):
         data = wheel.read_bytes()
         with ZipFile(io.BytesIO(data)) as archive, tempfile.TemporaryDirectory() as temp:
             files = archive.infolist()
-            if len(files) != 12 or sum(f.file_size for f in files) > 10_000_000:
+            if len(files) != 17 or sum(f.file_size for f in files) > 10_000_000:
                 raise ValueError('Unexpected member count or uncompressed size')
             names = archive.namelist()
             if len(set(names)) != len(names) or archive.testzip():

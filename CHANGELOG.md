@@ -1,5 +1,11 @@
 # Beta release notes
 
+## 1.0.0rc7 · Beta 2
+
+- Start with [review](docs/REVIEW.md) to see which tests were blocked by suite setup, which failures appeared after a change and which passing steps grew slower. Compare polling across builds with repeated `--baseline` arguments.
+- Use [swarm](docs/SWARM.md) to investigate iterations of one completed RFSwarm run. Check missing evidence first, then compare a failing path with passing examples. Agent differences can suggest where to investigate. They cannot prove a cause.
+- The package reuses the RC6 engines. The Windows executable remains unsigned. Generated reports may contain sensitive names and paths. The listener and demo retain the original view.
+
 ## 1.0.0rc6.post3
 
 Redirected Windows output now reports usable file URLs for extended drive paths and standard UNC shares containing Unicode. Unusual device names that cannot be represented safely use escaped path text. File access and all three native engines are unchanged.

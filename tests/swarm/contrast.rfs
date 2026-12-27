@@ -1,0 +1,12 @@
+[Scenario]
+uploadmode = imm
+scriptcount = 1
+graphlist =
+
+[1]
+robots = 4
+delay = 0
+rampup = 12
+run = 70
+test = Checkout
+script = contrast.robot

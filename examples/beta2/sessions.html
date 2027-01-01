@@ -5,41 +5,148 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>RobotLens · Run investigation</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:#142d3a;font:16px/1.5 system-ui,sans-serif}
-header{background:#102e3a;color:white;padding:2rem 0}main,header>div{margin:auto;width:min(1150px,92%)}
-small{font:bold .8rem monospace;letter-spacing:.1em;color:#74e4cf}h1{font-size:clamp(1.7rem,4vw,2.7rem);margin:.4rem 0;letter-spacing:-.04em}
-h2{font-size:1.3rem;margin:1.6rem 0 .5rem}p{margin:.5rem 0 1rem}main{padding-bottom:4rem}
-nav,.bar,#stats{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}#stats{gap:1.5rem}#stats b{display:block;font-size:1.55rem;color:#99ede1}
-button,input,select,summary{font:inherit;border-radius:.55rem;cursor:pointer;padding:.55rem .85rem;max-width:100%}
-button,input,select{border:1px solid #b8cbce;background:white;color:#164451}button[aria-pressed=true],button:hover{color:white;background:#086658}
-:focus-visible{outline:3px solid #d67a00;outline-offset:2px}
-details,.box,.scroll{background:white;border:1px solid #d9e3e6;border-radius:.75rem;margin:.45rem 0;overflow-wrap:anywhere}
-summary{font-weight:600;padding:1rem}summary:hover{background:#e1f6f1}.box,article{padding:1rem}.scroll{overflow:auto}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}th,td{text-align:left;padding:.65rem;min-width:6rem;border-bottom:1px solid #e5eaeb}
-th{color:#426071;background:#e9eff0}td:first-child{min-width:13rem}tr.mark{background:#fff1bd}strong{color:#99421b}
-#warning{background:#ffefcd;color:#5e3300;padding:.7rem;border-radius:.5rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.6rem}
-#lead{background:#fff;border:1px solid #c7dedb;border-left:5px solid #0a8676;box-shadow:0 6px 18px #10313d09;padding:1.2rem;margin:1.1rem 0;border-radius:12px;overflow-wrap:anywhere}
-#lead small{color:#086658}#lead h2{margin:.35rem 0;font-size:clamp(1.18rem,3vw,1.65rem)}
-#lead button{background:#086658;color:white;border:0}
-#lead button:hover{background:#124759}
-#warning.ok{background:#1c4350;color:#d6eeef}#warning{overflow-wrap:anywhere}
-header{padding:1.25rem 0}h1{overflow-wrap:anywhere}
-#stats{margin:.6rem 0 1rem;gap:1rem 2rem}
-#stats div{font-size:.92rem}#stats b{line-height:1.2}
-#stats .bad b{color:#ffb394}
-.mark td{font-weight:600}
-.trace{max-height:28rem;overflow:auto}
-@media(max-width:530px){#stats{gap:.65rem 1rem}nav button{font-size:.9rem}input{width:100%}}
+:root{
+ --ink:#152e43;--muted:#4b6376;--line:#d5e1e8;--teal:#006c61;--wash:#e9f7f4;
+ --fail:#ff948d;--pass:#52ddc0;--skip:#b7c8da;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:#f3f6fa;color:var(--ink);font:15px/1.5 system-ui,sans-serif;
+ overflow-wrap:anywhere;font-variant-numeric:tabular-nums
+}
+main,header>div{margin:auto;width:min(1150px,92%)}
+main{padding-bottom:3rem}
+header{background:#10283c;color:white;padding:1.35rem 0 1.65rem}
+header>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(29rem,48%);align-items:center;gap:2rem}
+.brand{display:flex;gap:.65rem;align-items:center;font-size:1.1rem;font-weight:700}
+.brand span{color:#c4d6e5;border-left:1px solid #486073;padding-left:.7rem;font-size:.88rem;font-weight:500}
+svg{width:1.2em;height:1.2em;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.brand svg{color:var(--pass);width:1.55rem;height:1.55rem}
+h1{font-size:clamp(1.45rem,3vw,2rem);letter-spacing:-.035em;line-height:1.2;margin:.8rem 0 .35rem}
+#warning{background:#ffefcd;color:#5e3300;padding:.6rem;border-radius:.45rem;font-size:.88rem}
+#warning.ok{background:none;color:#c4d6e5;padding:0}
+#stats{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;color:#d5e3ed;font-size:.84rem}
+#stats b{display:block;font-size:1.65rem;line-height:1.3;color:white}
+#stats .failed b{color:var(--fail)}
+#stats .passed b{color:var(--pass)}
+#stats .skipped b{color:var(--skip)}
+#distribution{display:flex;overflow:hidden;border-radius:5px;height:7px;background:#354f65;margin-top:.75rem}
+.failed{--outcome:var(--fail)}.passed{--outcome:var(--pass)}.skipped{--outcome:var(--skip)}
+#distribution span{background:var(--outcome)}
+h2{font-size:1.18rem;line-height:1.3;letter-spacing:-.02em;margin:1.4rem 0 .4rem}
+p{margin:.4rem 0 .8rem;color:var(--muted)}
+button,input,summary{font:inherit;cursor:pointer;max-width:100%;border-radius:.5rem}
+button,input{color:var(--ink);background:white;border:1px solid #bdcdd9;padding:.55rem .85rem;min-height:42px}
+button{font-weight:600;font-size:.9rem;display:inline-flex;align-items:center;justify-content:center;gap:.5rem}
+button:hover,summary:hover{background:var(--wash);color:var(--teal)}
+:focus-visible{outline:3px solid #bd6100;outline-offset:2px}
+#lead,details,.box,.scroll{border:1px solid var(--line);border-radius:.75rem;background:white}
+#lead{
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 1rem;
+ padding:1.2rem 1.35rem;margin:1.25rem 0 .8rem;border-color:#bfdcd9;
+ box-shadow:0 3px 10px #10283c08
+}
+#lead>svg{align-self:start;color:var(--teal);background:#dbf5ef;border-radius:12px;width:44px;height:44px;padding:10px}
+#lead small{font:bold .76rem system-ui,sans-serif;color:var(--teal);letter-spacing:.1em}
+#lead h2{margin:.25rem 0;font-size:clamp(1.15rem,2.2vw,1.5rem)}
+#lead p{margin:.3rem 0 0}
+#lead .location{font-size:.86rem;font-weight:600;color:var(--ink)}
+#lead>button{background:var(--teal);color:white;border-color:transparent;max-width:16rem}
+#lead>button:hover{background:#004f49}
+#lead .evidence{grid-column:1/-1}
+#lead .evidence:not(:empty){margin-top:1rem;border-top:1px solid var(--line);padding-top:1rem}
+nav,.bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+nav{border-bottom:1px solid var(--line);gap:.25rem}
+nav button{background:none;color:var(--muted);border:none;border-radius:0;border-bottom:3px solid transparent;padding:.7rem .9rem}
+nav button[aria-pressed=true]{color:var(--teal);border-color:currentColor}
+.bar{margin:1rem 0;justify-content:space-between}
+#save{margin-left:auto}
+.search{position:relative;flex:1;max-width:28rem;color:var(--muted)}
+.search svg{position:absolute;left:.8rem;top:50%;transform:translateY(-50%);pointer-events:none}
+input{cursor:text;width:100%;padding-left:2.5rem}
+input::placeholder{color:#587083}
+#view>:first-child{margin-top:0}
+#view>p{font-size:.91rem}
+.changes{padding:.65rem .9rem;background:#e5eefb;color:#204a75;border-radius:.5rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.changes button{color:inherit;background:transparent;border:0;text-decoration:underline;text-underline-offset:3px;min-height:30px;padding:0}
+.empty{padding:.7rem 1rem;border:1px dashed #bdcdd9;border-radius:.6rem}
+details,.scroll{margin:.5rem 0}
+details[open]{border-color:#84bcb7}
+summary{font-weight:600;padding:.9rem 1rem}
+summary::marker{color:var(--teal)}
+details[open]>summary{background:var(--wash);color:#065d56;border-radius:.7rem .7rem 0 0}
+.box,article{padding:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.65rem}
+.box{background:#f7fafc}
+.scroll{overflow:auto}
+.trace{max-height:28rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:.7rem .9rem;min-width:6rem}
+td:first-child{min-width:13rem}
+td{border-top:1px solid #e3ebf0}
+th{overflow-wrap:normal;color:#41596e;background:#e9eff5;font-size:.84rem}
+.trace th{position:sticky;top:0}
+tbody tr:not(.mark):hover{background:#f1f8fa}
+tr.mark{background:#fff1bd;font-weight:600}
+strong{color:#99421b}
+.status{display:inline-block;border-radius:.35rem;font-weight:700;font-size:.8rem;padding:.1rem .45rem;background:#e8eef6;color:#3b5268}
+.status.fail{background:#ffeaed;color:#ac2036}
+.status.pass{background:#dff6ec;color:#02634c}
+main>p{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem;font-size:.84rem}
+@media(max-width:900px){
+ header>div{grid-template-columns:100%;gap:1rem}
+ #stats{justify-content:start;gap:.6rem 1.6rem}
+ #lead{grid-template-columns:auto minmax(0,1fr)}
+ #lead>button{grid-column:2;margin-top:.75rem;justify-self:start;max-width:100%}
+}
+@media(max-width:600px){
+ header{padding:1rem 0}
+ h1{margin:.5rem 0 .2rem}
+ #stats{font-size:.78rem;gap:.5rem;justify-content:space-between}
+ #stats b{font-size:1.3rem}
+ #lead{display:block;padding:1rem;margin:1rem 0 .6rem}
+ #lead>svg{float:left;background:none;width:18px;height:18px;padding:0;margin:.12rem .4rem 0 0}
+ #lead h2{clear:both}
+ nav{gap:.25rem;border:none}
+ nav button{padding:.35rem .55rem;font-size:.84rem;border:1px solid var(--line);border-radius:.45rem;background:white;flex:auto}
+ nav button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+ .bar{margin:.75rem 0 1rem}
+ input{font-size:1rem}
+ #save span{display:none}
+ #save{padding:.65rem}
+ th,td{font-size:.8rem;padding:.65rem .45rem}
+ .compact :is(th,td){min-width:0}
+ .compact td:first-child{min-width:4rem}
+ .compact th{font-size:.76rem}
+ .compact th:nth-child(2){max-width:8rem}
+ .compact td{vertical-align:top}
+ article,.box,summary{padding:.75rem}
+}
 </style>
-<header><div><small>ROBOTLENS &nbsp; / &nbsp; RUN REVIEW</small>
-<h1>Run investigation</h1><div id="stats"></div>
-<div id="warning"></div></div></header>
+<header><div>
+ <div>
+  <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m7 10 2 2 4-5m3 9 6 6"/></svg>RobotLens<span id="mode"></span></div>
+  <h1>Run investigation</h1>
+  <div id="warning"></div>
+ </div>
+ <div><div id="stats"></div><div id="distribution" aria-hidden="true"></div></div>
+</div></header>
 <main>
-<section id="lead" aria-label="First finding"></section>
+<section id="lead" aria-label="First finding">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+ <div id="finding"></div>
+</section>
 <nav aria-label="Investigation"></nav>
-<div class="bar"><input id="search" type="search" aria-label="Find evidence" placeholder="Search this view">
-<button id="save">Save investigation note ↓</button></div>
+<div class="bar">
+ <label class="search">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+  <input id="search" type="search" aria-label="Find evidence" placeholder="Search this view">
+ </label>
+ <button id="save" aria-label="Save investigation note" title="Save investigation note">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+  <span>Save investigation note</span>
+ </button>
+</div>
 <section id="view"></section>
 <p>Local report · Treat names and file paths as sensitive. Verify hypotheses in the original Robot log.</p>
 </main>
@@ -53,7 +160,7 @@ function add(parent,tag,text,cls){
 }
 const tests=r.iterations.flatMap(i=>i.tests.map(t=>({i,t})));
 const ordinary=r.mode==='review';
-q('small').textContent=ordinary?'ROBOTLENS / RUN REVIEW':'ROBOTLENS / RFSWARM';
+q('#mode').textContent=ordinary?'Run review':'RFSwarm';
 q('h1').textContent=ordinary?r.iterations[0].source:'Where did the run diverge?';
 const time=n=>n==null?'—':Number(n.toFixed(4))+' s';
 const ratio=x=>!x?'absent':x.attempted?x.failed+'/'+x.attempted+' ('+(x.failure_rate*100).toFixed(1)+'%)':'no attempts';
@@ -68,12 +175,21 @@ const matches=s=>s.toLowerCase().includes(q('#search').value.trim().toLowerCase(
 function table(parent,cols,rows){
  const div=add(parent,'div',null,'scroll');div.tabIndex=0;
  const tbl=add(div,'table'),head=add(add(tbl,'thead'),'tr');
+ if(cols.length<=4)tbl.className='compact';
  cols.forEach(c=>add(head,'th',c));const body=add(tbl,'tbody');
- for(const row of rows){const tr=add(body,'tr');row.forEach(v=>add(tr,'td',v??'—'))}
+ for(const row of rows){
+  const tr=add(body,'tr');
+  row.forEach((v,index)=>{
+   const cell=add(tr,'td');
+   if(['Outcome','Before','Now'].includes(cols[index])&&['PASS','FAIL','SKIP','NOT RUN'].includes(v)){
+    add(cell,'span',v,'status '+v.toLowerCase())
+   }else cell.textContent=v??'—'
+  })
+ }
  return body
 }
 function list(rows,render){
- if(!rows.length){add(view,'p','No matching evidence.');return}
+ if(!rows.length){add(view,'p','No matching evidence.','empty');return}
  let n=0;
  function more(){
   rows.slice(n,n+40).forEach(render);n+=40;
@@ -83,7 +199,7 @@ function list(rows,render){
 }
 function grid(cols,rows){
  const items=rows.filter(row=>matches(row.join(' ')));
- if(!items.length){add(view,'p','No matching evidence.');return}
+ if(!items.length){add(view,'p','No matching evidence.','empty');return}
  let n=0;
  function more(){
   table(view,cols,items.slice(n,n+50));n+=50;
@@ -137,7 +253,7 @@ function groups(){
  if(Object.keys(r.signals).length)grid(['Symptom outside control flow','Tests'],Object.entries(r.signals));
  list(r.failure_groups.filter(g=>matches([g.phase,g.caller,g.keyword,g.signal,...g.suite].join(' '))),g=>{
   const [i,k]=g.example;
-  const label=[g.tests+' tests',g.phase,g.caller,g.keyword,g.signal,g.uncertain?'Check control flow':'',g.diagnostic?'Check earlier errors':''].filter(Boolean).join(' · ');
+  const label=[g.tests+(g.tests===1?' test':' tests'),g.phase,g.caller,g.keyword,g.signal,g.uncertain?'Check control flow':'',g.diagnostic?'Check earlier errors':''].filter(Boolean).join(' · ');
   detail(label,a=>execution(a,tests[i],k))
  })
 }
@@ -150,7 +266,11 @@ function advisor(){
 }
 function paths(all){
  if(!all){
-  if(ordinary&&r.changes)add(view,'p',r.changes.regressed+' newly failing · '+r.changes.recovered+' recovered · '+r.steps.filter(s=>s.paired?.flag).length+' slower paths. Open Changes to inspect matches.');
+  if(ordinary&&r.changes){
+   const count=r.steps.filter(s=>s.paired?.flag).length;
+   const summary=add(view,'div',r.changes.regressed+' newly failing · '+r.changes.recovered+' recovered · '+count+' slower '+(count===1?'path':'paths'),'changes');
+   add(summary,'button','Inspect changes →').onclick=()=>{selectView('Changes');q('nav [aria-pressed=true]').focus()}
+  }
   if(ordinary&&r.failed)groups();
   if(ordinary&&r.advisor.findings.length)add(view,'p','See Advisor for setup, teardown, environment and timing evidence.');
   add(view,'h2',ordinary?'Suite outcomes':'Which tests failed?');
@@ -230,29 +350,49 @@ if(r.comparison)tabs.Comparison=()=>{
  grid(['Test and path','Before failures','Now failures','Before median','Now median'],r.comparison.map(x=>[label(x.test)+' · '+path(x),ratio(x.before),ratio(x.after),time(x.before?.median),time(x.after?.median)]))
 };
 for(const [n,text] of [[r.tests,'tests'],[r.failed,'failed'],[r.passed,'passed'],[r.skipped,'skipped'],...(ordinary?[[r.handled_retries.length,'recovered retries']]:[[c.failed_rows??'—','failed DB rows']])]){
- const div=add(q('#stats'),'div',null,text==='failed'&&n?'bad':'');add(div,'b',n);add(div,'span',text)
+ const outcome=['failed','passed','skipped'].includes(text);
+ const div=add(q('#stats'),'div',null,outcome?text:'');add(div,'b',n);add(div,'span',text);
+ if(outcome&&n>0)add(q('#distribution'),'span',null,text).style.flexGrow=n
 }
 q('#warning').textContent=(r.partial?'Partial evidence · check Coverage before drawing conclusions. ':'')+c.status+' · '+c.accepted+'/'+c.files+' files accepted';
 if(!r.partial)q('#warning').className='ok';
 if(ordinary)q('#warning').textContent=c.status+(r.changes?' · compared with '+r.baseline_source:' · one run');
-const lead=q('#lead');
-add(lead,'small',r.partial?'CHECK COVERAGE':'START HERE');
-add(lead,'h2',r.lead.title);add(lead,'p',r.lead.action);
+const lead=q('#lead'),finding=q('#finding');
+add(finding,'small',r.partial?'CHECK COVERAGE':'START HERE');
+add(finding,'h2',r.lead.title);add(finding,'p',r.lead.action);
 if(r.lead.kind==='suite_setup'){
  const b=add(lead,'button','Inspect Advisor →');
- b.onclick=()=>{active='Advisor';q('#search').value='Suite setup';draw();const d=view.querySelector('details');if(d){d.open=true;d.querySelector('summary').focus()}}
+ b.onclick=()=>{selectView('Advisor','Suite setup');const d=view.querySelector('details');if(d){d.open=true;d.querySelector('summary').focus()}}
 }
 if(r.lead.example){
  const [i,k]=r.lead.example,e=tests[i];
- add(lead,'p',[...e.t.suite,e.t.test].join(' / ')+(k==null?'':' · step '+(k+1)));
- const b=add(lead,'button','Inspect '+e.t.id+' →'),panel=add(lead,'div');
+ add(finding,'p',[...e.t.suite,e.t.test].join(' / ')+(k==null?'':' · step '+(k+1)),'location');
+ const b=add(lead,'button','Inspect '+e.t.id+' →'),panel=add(lead,'div',null,'evidence');
  b.setAttribute('aria-expanded','false');
  b.onclick=()=>{const open=!panel.children.length;panel.replaceChildren();if(open)execution(panel,e,k);b.setAttribute('aria-expanded',String(open));b.textContent=open?'Close evidence':'Inspect '+e.t.id+' →'}
 }
 let active='Findings';
-function draw(){view.replaceChildren();tabs[active]();for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',String(b.textContent===active))}
-for(const name of Object.keys(tabs))add(q('nav'),'button',name).onclick=()=>{active=name;q('#search').value='';draw()};
-q('#search').oninput=draw;
+const search=q('#search');
+function draw(){
+ view.replaceChildren();
+ tabs[active]();
+ for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',String(b.textContent===active));
+ search.parentElement.hidden=ordinary&&active==='Coverage';
+ if(search.value.trim()&&view.querySelector('.empty')&&!view.querySelector('details,table')){
+  const notice=add(view,'div',null,'empty');
+  add(notice,'span','No matching evidence in this view. ');
+  add(notice,'button','Clear search').onclick=()=>{selectView(active);search.focus()};
+  view.querySelectorAll('.empty').forEach(el=>el.remove());
+  view.prepend(notice)
+ }
+}
+function selectView(name,query=''){
+ active=name;
+ search.value=query;
+ draw()
+}
+for(const name of Object.keys(tabs))add(q('nav'),'button',name).onclick=()=>selectView(name);
+search.oninput=draw;
 q('#save').onclick=()=>{
  const lines=['RobotLens · Private investigation',q('#warning').textContent,r.failed+' failed / '+r.attempted+' attempted tests','Verify with Robot logs. Evidence may contain sensitive names.'];
  lines.push(r.lead.title,r.lead.action);

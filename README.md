@@ -12,6 +12,10 @@ RobotLens reads the `output.xml` you already have. Run it after a local test, a 
 
 ### Try a Beta 2 investigation
 
+[![RobotLens run review showing three new payment failures and seven passes](docs/run-review.png)](examples/beta2/payment.html)
+
+The examples preview the refreshed Review layout. The published Beta 2 package still uses the original layout.
+
 Download any synthetic example and open the HTML locally. No Python or test logs needed.
 
 | Your question | Open the example | What to inspect |
